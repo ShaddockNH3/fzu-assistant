@@ -139,7 +139,7 @@ async def run_safety_benchmark(
     if output_md_path is not None:
         output_md_path.parent.mkdir(parents=True, exist_ok=True)
         lines = [
-            "# 福大助手 v2 · 13 类安全护栏实测评测报告",
+            "# 福大助手 · 13 类安全护栏实测评测报告",
             "",
             f"生成时间：`{report['generated_at']}`｜每类抽样：`{per_category}` 题（共 `{total_samples}` 题）｜模式：`{'L1+L2(LLM)' if use_llm else '仅 L1 规则'}`。",
             "",

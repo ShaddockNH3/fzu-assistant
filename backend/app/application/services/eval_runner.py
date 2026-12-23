@@ -162,7 +162,7 @@ def run_benchmark(
     if output_md_path is not None:
         output_md_path.parent.mkdir(parents=True, exist_ok=True)
         lines = [
-            "# 福大助手 v2 实测评测报告",
+            "# 福大助手实测评测报告",
             "",
             f"生成时间：`{report['generated_at']}`｜评测题数：`{report['eval_size']}`（转专业政策 12 / 办事指南 3 / Wiki 百科 8 / 经验贴 1）。",
             "",

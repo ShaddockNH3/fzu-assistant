@@ -1,7 +1,7 @@
 [project]
 name = "fzu-assistant-backend"
 version = "2.0.0"
-description = "福大助手 v2：时效与权威感知混合检索 RAG + LangGraph 受控路由 + 多层安全护栏 + QQBot HTTP 服务"
+description = "福大助手：时效与权威感知混合检索 RAG + LangGraph 受控路由 + 多层安全护栏 + QQBot HTTP 服务"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.0",

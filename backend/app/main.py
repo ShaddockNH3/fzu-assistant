@@ -55,7 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.container.vector_store.close()
 
     app = FastAPI(
-        title="福大助手 API (v2)",
+        title="福大助手 API",
         version="2.0.0",
         description="时效与权威感知混合检索 RAG + LangGraph 受控路由 + 多层安全护栏 + QQBot HTTP 服务",
         lifespan=lifespan,

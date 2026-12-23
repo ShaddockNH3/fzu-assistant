@@ -13,7 +13,7 @@ from app.core.runtime import setup_logging
 
 def main() -> None:
     setup_logging()
-    parser = argparse.ArgumentParser(description="福大助手 v2 CLI")
+    parser = argparse.ArgumentParser(description="福大助手 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_ing = sub.add_parser("ingest", help="运行离线增量清洗与双书架入库")

@@ -1,6 +1,6 @@
 # fzu-assistant
 
-福大助手 v2：基于 FastAPI、LangGraph、Qdrant 与 BM25 的福州大学私有 RAG 问答系统，支持 Web SSE 工作台与 QQBot HTTP 接入。
+福大助手：基于 FastAPI、LangGraph、Qdrant 与 BM25 的福州大学私有 RAG 问答系统，支持 Web SSE 工作台与 QQBot HTTP 接入。
 
 ## 核心架构
 
