@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.local
+*.key
+
+# Cloned upstream repos & local runtime artifacts
+/sources/
+/runtime/
+data/notify_snapshot.jsonl
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# OS
+.DS_Store

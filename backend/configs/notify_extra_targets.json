@@ -1,0 +1,1064 @@
+[
+  {
+    "college": "教务处",
+    "base_url": "https://jwch.fzu.edu.cn/",
+    "url": "https://jwch.fzu.edu.cn/jxwj/xssc/a2025n.htm",
+    "category": "学生手册"
+  },
+  {
+    "college": "教务处",
+    "base_url": "https://jwch.fzu.edu.cn/",
+    "url": "https://jwch.fzu.edu.cn/jxwj/jxsc.htm",
+    "category": "教学手册"
+  },
+  {
+    "college": "教务处",
+    "base_url": "https://jwch.fzu.edu.cn/",
+    "url": "https://jwch.fzu.edu.cn/zhzx.htm",
+    "category": "综合资讯"
+  },
+  {
+    "college": "教务处",
+    "base_url": "https://jwch.fzu.edu.cn/",
+    "url": "https://jwch.fzu.edu.cn/zjjz.htm",
+    "category": "专家讲座"
+  },
+  {
+    "college": "教务处",
+    "base_url": "https://jwch.fzu.edu.cn/",
+    "url": "https://jwch.fzu.edu.cn/fzukcsz/index.htm",
+    "category": "课程思政研究与实践中心"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/zsgz.htm",
+    "category": "招生工作"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/zsgz/ssyjszs.htm",
+    "category": "硕士研究生招生"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/zsgz/gatyjszs.htm",
+    "category": "港澳台研究生招生"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/pyyxj.htm",
+    "category": "培养与学籍"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/pyyxj/wjgd.htm",
+    "category": "文件规定"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/byyxw.htm",
+    "category": "毕业与学位"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/byyxw/wjgd.htm",
+    "category": "文件规定"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/xwdjs.htm",
+    "category": "学位点建设"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/xwdjs/wjgd.htm",
+    "category": "文件规定"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/xzzq.htm",
+    "category": "下载专区"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/xzzq/pyyxj.htm",
+    "category": "培养与学籍"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/wjhb.htm",
+    "category": "文件汇编"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/wjhb/pyyxj.htm",
+    "category": "培养与学籍"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/wjhb/byyxw.htm",
+    "category": "毕业与学位"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/wjhb/xwdjs.htm",
+    "category": "学位点建设"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/index/zsjz.htm",
+    "category": "招生简章"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/index/gsl/gsl.htm",
+    "category": "公示栏"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/index/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/index/zxdt.htm",
+    "category": "最新动态"
+  },
+  {
+    "college": "研究生院",
+    "base_url": "https://yjsy.fzu.edu.cn/",
+    "url": "https://yjsy.fzu.edu.cn/zyxwyjszdxpyfa.htm",
+    "category": "专业学位研究生指导性培养方案"
+  },
+  {
+    "college": "招生办",
+    "base_url": "https://zsb.fzu.edu.cn/",
+    "url": "https://zsb.fzu.edu.cn/bkzn/zkzl.htm",
+    "category": "报考指南"
+  },
+  {
+    "college": "招生办",
+    "base_url": "https://zsb.fzu.edu.cn/",
+    "url": "https://zsb.fzu.edu.cn/bszn.htm",
+    "category": "办事指南"
+  },
+  {
+    "college": "招生办",
+    "base_url": "https://zsb.fzu.edu.cn/",
+    "url": "https://zsb.fzu.edu.cn/zxdt.htm",
+    "category": "中心动态"
+  },
+  {
+    "college": "招生办",
+    "base_url": "https://zsb.fzu.edu.cn/",
+    "url": "https://zsb.fzu.edu.cn/gsl.htm",
+    "category": "公示栏"
+  },
+  {
+    "college": "图书馆",
+    "base_url": "https://lib.fzu.edu.cn/",
+    "url": "https://lib.fzu.edu.cn/xwgg.htm",
+    "category": "新闻公告"
+  },
+  {
+    "college": "图书馆",
+    "base_url": "https://lib.fzu.edu.cn/",
+    "url": "https://lib.fzu.edu.cn/xzzq.htm",
+    "category": "下载专区"
+  },
+  {
+    "college": "档案馆",
+    "base_url": "https://dag.fzu.edu.cn/",
+    "url": "https://dag.fzu.edu.cn/ltsj/ltdt.htm",
+    "category": "兰台动态"
+  },
+  {
+    "college": "档案馆",
+    "base_url": "https://dag.fzu.edu.cn/",
+    "url": "https://dag.fzu.edu.cn/zlxz.htm",
+    "category": "资料下载"
+  },
+  {
+    "college": "电气工程与自动化学院",
+    "base_url": "https://dqxy.fzu.edu.cn/",
+    "url": "https://dqxy.fzu.edu.cn/xygk/zzjg/jxkydw11.htm",
+    "category": "人才培养"
+  },
+  {
+    "college": "电气工程与自动化学院",
+    "base_url": "https://dqxy.fzu.edu.cn/",
+    "url": "https://dqxy.fzu.edu.cn/kxyj/xshd.htm",
+    "category": "学术活动"
+  },
+  {
+    "college": "电气工程与自动化学院",
+    "base_url": "https://dqxy.fzu.edu.cn/",
+    "url": "https://dqxy.fzu.edu.cn/index/xyxw.htm",
+    "category": "更多新闻"
+  },
+  {
+    "college": "机械工程及自动化学院",
+    "base_url": "https://jxxy.fzu.edu.cn/",
+    "url": "https://jxxy.fzu.edu.cn/kxyj/kydt.htm",
+    "category": "科研动态"
+  },
+  {
+    "college": "机械工程及自动化学院",
+    "base_url": "https://jxxy.fzu.edu.cn/",
+    "url": "https://jxxy.fzu.edu.cn/rcpy/hzjl.htm",
+    "category": "合作交流"
+  },
+  {
+    "college": "机械工程及自动化学院",
+    "base_url": "https://jxxy.fzu.edu.cn/",
+    "url": "https://jxxy.fzu.edu.cn/xsgz/xgdt1.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "机械工程及自动化学院",
+    "base_url": "https://jxxy.fzu.edu.cn/",
+    "url": "https://jxxy.fzu.edu.cn/xytd/gzdt.htm",
+    "category": "工作动态"
+  },
+  {
+    "college": "机械工程及自动化学院",
+    "base_url": "https://jxxy.fzu.edu.cn/",
+    "url": "https://jxxy.fzu.edu.cn/fwzn/bszn.htm",
+    "category": "服务指南"
+  },
+  {
+    "college": "数学与统计学院",
+    "base_url": "https://math.fzu.edu.cn/",
+    "url": "https://math.fzu.edu.cn/xydt/xyxw.htm",
+    "category": "学院动态"
+  },
+  {
+    "college": "数学与统计学院",
+    "base_url": "https://math.fzu.edu.cn/",
+    "url": "https://math.fzu.edu.cn/kygz/xsbg.htm",
+    "category": "学术报告"
+  },
+  {
+    "college": "数学与统计学院",
+    "base_url": "https://math.fzu.edu.cn/",
+    "url": "https://math.fzu.edu.cn/kygz/kydt.htm",
+    "category": "科研动态"
+  },
+  {
+    "college": "数学与统计学院",
+    "base_url": "https://math.fzu.edu.cn/",
+    "url": "https://math.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "数学与统计学院",
+    "base_url": "https://math.fzu.edu.cn/",
+    "url": "https://math.fzu.edu.cn/xsgz/jzqd.htm",
+    "category": "奖助勤贷"
+  },
+  {
+    "college": "数学与统计学院",
+    "base_url": "https://math.fzu.edu.cn/",
+    "url": "https://math.fzu.edu.cn/fwzn/bszn.htm",
+    "category": "服务指南"
+  },
+  {
+    "college": "化工学院",
+    "base_url": "https://che.fzu.edu.cn/",
+    "url": "https://che.fzu.edu.cn/jyjx/bksjy/zysz.htm",
+    "category": "教育教学"
+  },
+  {
+    "college": "化工学院",
+    "base_url": "https://che.fzu.edu.cn/",
+    "url": "https://che.fzu.edu.cn/jxcg/yjspyjs.htm",
+    "category": "教学成果"
+  },
+  {
+    "college": "化工学院",
+    "base_url": "https://che.fzu.edu.cn/",
+    "url": "https://che.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "化工学院",
+    "base_url": "https://che.fzu.edu.cn/",
+    "url": "https://che.fzu.edu.cn/xsgz/jysh/zpxx.htm",
+    "category": "就业化工"
+  },
+  {
+    "college": "化工学院",
+    "base_url": "https://che.fzu.edu.cn/",
+    "url": "https://che.fzu.edu.cn/djgz/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "化工学院",
+    "base_url": "https://che.fzu.edu.cn/",
+    "url": "https://che.fzu.edu.cn/xyjy/bszn.htm",
+    "category": "办事指南"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/djgz/gzzd.htm",
+    "category": "规章制度"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/rcpy.htm",
+    "category": "人才培养"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/kxyj/xxjl.htm",
+    "category": "学术交流"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/gjjl.htm",
+    "category": "国际交流"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/gjjl/jygjh/gjjhs.htm",
+    "category": "教育国际化"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/gjjl/kygjh.htm",
+    "category": "科研国际化"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/gjjl/gjxszz.htm",
+    "category": "国际学术组织"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/gjjl/gjxsjl/xshy.htm",
+    "category": "国际学术交流"
+  },
+  {
+    "college": "土木工程学院",
+    "base_url": "https://civil.fzu.edu.cn/",
+    "url": "https://civil.fzu.edu.cn/zsjy/jyxx.htm",
+    "category": "就业信息"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/xkjs/xwdjs.htm",
+    "category": "学位点建设"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/kxyj/kytz.htm",
+    "category": "科研通知"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/djgz/tzwj.htm",
+    "category": "通知文件"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/xsgz/txdt.htm",
+    "category": "团学动态"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/xsgz/jycy.htm",
+    "category": "就业创业"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/zsgz.htm",
+    "category": "招生工作"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/zsgz/gcgl.htm",
+    "category": "工程管理硕士招生（非全日制研究生）"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/stha/stwmsj.htm",
+    "category": "生态文明实践"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/jgzj/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/index/xwzx.htm",
+    "category": "新闻中心"
+  },
+  {
+    "college": "环境与安全工程学院",
+    "base_url": "https://es.fzu.edu.cn/",
+    "url": "https://es.fzu.edu.cn/index/xsky.htm",
+    "category": "学术科研"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/jxxm/bk.htm",
+    "category": "教学项目"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/kxyj/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/xsgz/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/dwjl/xwxm.htm",
+    "category": "对外交流"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/dwjl/jldt.htm",
+    "category": "交流动态"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/djgz/gzdt.htm",
+    "category": "工作动态"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/djgz/gzzd.htm",
+    "category": "规章制度"
+  },
+  {
+    "college": "经济与管理学院",
+    "base_url": "https://jgxy.fzu.edu.cn/",
+    "url": "https://jgxy.fzu.edu.cn/jgzj/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "生物科学与工程学院",
+    "base_url": "https://bio.fzu.edu.cn/",
+    "url": "https://bio.fzu.edu.cn/kxyj/jzlt.htm",
+    "category": "讲座论坛"
+  },
+  {
+    "college": "生物科学与工程学院",
+    "base_url": "https://bio.fzu.edu.cn/",
+    "url": "https://bio.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "生物科学与工程学院",
+    "base_url": "https://bio.fzu.edu.cn/",
+    "url": "https://bio.fzu.edu.cn/xsgz/jzqd.htm",
+    "category": "奖助勤贷"
+  },
+  {
+    "college": "生物科学与工程学院",
+    "base_url": "https://bio.fzu.edu.cn/",
+    "url": "https://bio.fzu.edu.cn/jgzj/gzdt.htm",
+    "category": "工作动态"
+  },
+  {
+    "college": "生物科学与工程学院",
+    "base_url": "https://bio.fzu.edu.cn/",
+    "url": "https://bio.fzu.edu.cn/xyxw.htm",
+    "category": "学院新闻"
+  },
+  {
+    "college": "外国语学院",
+    "base_url": "https://sfl.fzu.edu.cn/",
+    "url": "https://sfl.fzu.edu.cn/kyjy/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "外国语学院",
+    "base_url": "https://sfl.fzu.edu.cn/",
+    "url": "https://sfl.fzu.edu.cn/kyjy/jzbd.htm",
+    "category": "讲座报道"
+  },
+  {
+    "college": "外国语学院",
+    "base_url": "https://sfl.fzu.edu.cn/",
+    "url": "https://sfl.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "外国语学院",
+    "base_url": "https://sfl.fzu.edu.cn/",
+    "url": "https://sfl.fzu.edu.cn/xsgz/jyxx.htm",
+    "category": "就业信息"
+  },
+  {
+    "college": "外国语学院",
+    "base_url": "https://sfl.fzu.edu.cn/",
+    "url": "https://sfl.fzu.edu.cn/jgzj/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "外国语学院",
+    "base_url": "https://sfl.fzu.edu.cn/",
+    "url": "https://sfl.fzu.edu.cn/xyyd/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/xwzx/xydt.htm",
+    "category": "学院动态"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/rcpy/jxcg.htm",
+    "category": "教学成果"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/kygz/kytz.htm",
+    "category": "科研通知"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/kygz/kydt.htm",
+    "category": "科研动态"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/kygz/kygs.htm",
+    "category": "科研公示"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/kygz/xshd.htm",
+    "category": "学术活动"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/xsgz/dtxw.htm",
+    "category": "动态新闻"
+  },
+  {
+    "college": "计算机与大数据学院",
+    "base_url": "https://ccds.fzu.edu.cn/",
+    "url": "https://ccds.fzu.edu.cn/xsgz/jzqd.htm",
+    "category": "奖助勤贷"
+  },
+  {
+    "college": "物理与信息工程学院",
+    "base_url": "https://wx.fzu.edu.cn/",
+    "url": "https://wx.fzu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1092",
+    "category": "办事指南"
+  },
+  {
+    "college": "物理与信息工程学院",
+    "base_url": "https://wx.fzu.edu.cn/",
+    "url": "https://wx.fzu.edu.cn/szjs/wlsyjxzx.htm",
+    "category": "物理实验教学中心"
+  },
+  {
+    "college": "物理与信息工程学院",
+    "base_url": "https://wx.fzu.edu.cn/",
+    "url": "https://wx.fzu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1078",
+    "category": "学生竞赛"
+  },
+  {
+    "college": "物理与信息工程学院",
+    "base_url": "https://wx.fzu.edu.cn/",
+    "url": "https://wx.fzu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1083",
+    "category": "学术动态"
+  },
+  {
+    "college": "物理与信息工程学院",
+    "base_url": "https://wx.fzu.edu.cn/",
+    "url": "https://wx.fzu.edu.cn/picnewslist.jsp?urltype=tree.TreeTempUrl&wbtreeid=1086",
+    "category": "学工动态"
+  },
+  {
+    "college": "化学学院",
+    "base_url": "https://chem.fzu.edu.cn/",
+    "url": "https://chem.fzu.edu.cn/djgz/dttz.htm",
+    "category": "动态通知"
+  },
+  {
+    "college": "化学学院",
+    "base_url": "https://chem.fzu.edu.cn/",
+    "url": "https://chem.fzu.edu.cn/djgz/gzzd.htm",
+    "category": "规章制度"
+  },
+  {
+    "college": "化学学院",
+    "base_url": "https://chem.fzu.edu.cn/",
+    "url": "https://chem.fzu.edu.cn/jgzj/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "化学学院",
+    "base_url": "https://chem.fzu.edu.cn/",
+    "url": "https://chem.fzu.edu.cn/xsgz/xwdt.htm",
+    "category": "新闻动态"
+  },
+  {
+    "college": "化学学院",
+    "base_url": "https://chem.fzu.edu.cn/",
+    "url": "https://chem.fzu.edu.cn/xsgz/jycy.htm",
+    "category": "就业创业"
+  },
+  {
+    "college": "化学学院",
+    "base_url": "https://chem.fzu.edu.cn/",
+    "url": "https://chem.fzu.edu.cn/xwzx/xwdt.htm",
+    "category": "新闻中心"
+  },
+  {
+    "college": "化学学院",
+    "base_url": "https://chem.fzu.edu.cn/",
+    "url": "https://chem.fzu.edu.cn/xwzx/xshd.htm",
+    "category": "学术活动"
+  },
+  {
+    "college": "建筑与城乡规划学院",
+    "base_url": "https://jzxy.fzu.edu.cn/",
+    "url": "https://jzxy.fzu.edu.cn/djgz1/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "建筑与城乡规划学院",
+    "base_url": "https://jzxy.fzu.edu.cn/",
+    "url": "https://jzxy.fzu.edu.cn/kygz/tzwj.htm",
+    "category": "通知文件"
+  },
+  {
+    "college": "建筑与城乡规划学院",
+    "base_url": "https://jzxy.fzu.edu.cn/",
+    "url": "https://jzxy.fzu.edu.cn/kygz/kydt.htm",
+    "category": "科研动态"
+  },
+  {
+    "college": "建筑与城乡规划学院",
+    "base_url": "https://jzxy.fzu.edu.cn/",
+    "url": "https://jzxy.fzu.edu.cn/kygz/xshd.htm",
+    "category": "学术活动"
+  },
+  {
+    "college": "紫金地质与矿业学院",
+    "base_url": "https://zjxy.fzu.edu.cn/",
+    "url": "https://zjxy.fzu.edu.cn/kxyj/glwj.htm",
+    "category": "管理文件"
+  },
+  {
+    "college": "紫金地质与矿业学院",
+    "base_url": "https://zjxy.fzu.edu.cn/",
+    "url": "https://zjxy.fzu.edu.cn/dtgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "紫金地质与矿业学院",
+    "base_url": "https://zjxy.fzu.edu.cn/",
+    "url": "https://zjxy.fzu.edu.cn/dtgz/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/myxw/xwdt1.htm",
+    "category": "美院新闻"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/djgz/zxdon.htm",
+    "category": "工作动态"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/kxyj/xshd.htm",
+    "category": "学术活动"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/zsjy/gatqszs.htm",
+    "category": "港澳台侨生招生"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/zsjy/jycy.htm",
+    "category": "就业创业"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/zsjy/gjlxxm.htm",
+    "category": "国际留学项目"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1378",
+    "category": "公告信息"
+  },
+  {
+    "college": "厦门工艺美术学院",
+    "base_url": "https://art.fzu.edu.cn/",
+    "url": "https://art.fzu.edu.cn/index/gjjl.htm",
+    "category": "国际交流"
+  },
+  {
+    "college": "材料科学与工程学院",
+    "base_url": "https://cl.fzu.edu.cn/",
+    "url": "https://cl.fzu.edu.cn/rcpy/kcsz.htm",
+    "category": "课程思政"
+  },
+  {
+    "college": "材料科学与工程学院",
+    "base_url": "https://cl.fzu.edu.cn/",
+    "url": "https://cl.fzu.edu.cn/kxyj/xshd.htm",
+    "category": "学术活动"
+  },
+  {
+    "college": "材料科学与工程学院",
+    "base_url": "https://cl.fzu.edu.cn/",
+    "url": "https://cl.fzu.edu.cn/xydj/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "材料科学与工程学院",
+    "base_url": "https://cl.fzu.edu.cn/",
+    "url": "https://cl.fzu.edu.cn/xydj/xxwj.htm",
+    "category": "学习文件"
+  },
+  {
+    "college": "材料科学与工程学院",
+    "base_url": "https://cl.fzu.edu.cn/",
+    "url": "https://cl.fzu.edu.cn/sysjs/gzzd.htm",
+    "category": "规章制度"
+  },
+  {
+    "college": "材料科学与工程学院",
+    "base_url": "https://cl.fzu.edu.cn/",
+    "url": "https://cl.fzu.edu.cn/hzjy/gnhzjl.htm",
+    "category": "合作交流"
+  },
+  {
+    "college": "材料科学与工程学院",
+    "base_url": "https://cl.fzu.edu.cn/",
+    "url": "https://cl.fzu.edu.cn/hzjy/gjhzjl.htm",
+    "category": "国际合作交流"
+  },
+  {
+    "college": "法学院",
+    "base_url": "https://law.fzu.edu.cn/",
+    "url": "https://law.fzu.edu.cn/xw/xyxw.htm",
+    "category": "新闻"
+  },
+  {
+    "college": "法学院",
+    "base_url": "https://law.fzu.edu.cn/",
+    "url": "https://law.fzu.edu.cn/xg2.htm",
+    "category": "学工"
+  },
+  {
+    "college": "至诚学院",
+    "base_url": "http://www.fdzcxy.edu.cn/",
+    "url": "http://www.fdzcxy.edu.cn/530/list.htm",
+    "category": "新闻中心"
+  },
+  {
+    "college": "至诚学院",
+    "base_url": "https://www.fdzcxy.edu.cn/",
+    "url": "https://www.fdzcxy.edu.cn/1779/list.htm",
+    "category": "系部动态"
+  },
+  {
+    "college": "至诚学院",
+    "base_url": "https://www.fdzcxy.edu.cn/",
+    "url": "https://www.fdzcxy.edu.cn/521/list.htm",
+    "category": "国际交流"
+  },
+  {
+    "college": "至诚学院",
+    "base_url": "https://www.fdzcxy.edu.cn/",
+    "url": "https://www.fdzcxy.edu.cn/gjjl/list.htm",
+    "category": "国际交流"
+  },
+  {
+    "college": "至诚学院",
+    "base_url": "https://www.fdzcxy.edu.cn/",
+    "url": "https://www.fdzcxy.edu.cn/gjbkykzsxm_1439/list.htm",
+    "category": "国际本科预科招生项目"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/xwdt/xyxw.htm",
+    "category": "新闻动态"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/xwdt/mtxw.htm",
+    "category": "媒体新闻"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/rcpy/bksjy.htm",
+    "category": "人才培养"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/kxyj/kydt.htm",
+    "category": "科研动态"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/kxyj/bgjz.htm",
+    "category": "报告讲座"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/djgz/gzdt.htm",
+    "category": "工作动态"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/zsjy/jyxx.htm",
+    "category": "就业信息"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/fwzn/bszn.htm",
+    "category": "服务指南"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1089",
+    "category": "规章制度"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1061",
+    "category": "院内公告"
+  },
+  {
+    "college": "先进制造学院与海洋学院",
+    "base_url": "https://xjzz.fzu.edu.cn/",
+    "url": "https://xjzz.fzu.edu.cn/rcpy/yjsjy/jxwj.htm",
+    "category": "教学文件"
+  },
+  {
+    "college": "继续教育学院",
+    "base_url": "https://cjy.fzu.edu.cn/",
+    "url": "https://cjy.fzu.edu.cn/xwdt.htm",
+    "category": "新闻动态"
+  },
+  {
+    "college": "继续教育学院",
+    "base_url": "https://cjy.fzu.edu.cn/",
+    "url": "https://cjy.fzu.edu.cn/xljy/zxks.htm",
+    "category": "自学考试"
+  },
+  {
+    "college": "继续教育学院",
+    "base_url": "https://cjy.fzu.edu.cn/",
+    "url": "https://cjy.fzu.edu.cn/fxljy/pxdt.htm",
+    "category": "培训动态"
+  },
+  {
+    "college": "继续教育学院",
+    "base_url": "https://cjy.fzu.edu.cn/",
+    "url": "https://cjy.fzu.edu.cn/gjxm.htm",
+    "category": "国际项目"
+  },
+  {
+    "college": "继续教育学院",
+    "base_url": "https://cjy.fzu.edu.cn/",
+    "url": "https://cjy.fzu.edu.cn/gjxm/zsjz.htm",
+    "category": "招生简章"
+  },
+  {
+    "college": "继续教育学院",
+    "base_url": "https://cjy.fzu.edu.cn/",
+    "url": "https://cjy.fzu.edu.cn/gjxm/xmdt.htm",
+    "category": "项目动态"
+  },
+  {
+    "college": "马克思主义学院",
+    "base_url": "https://marx.fzu.edu.cn/",
+    "url": "https://marx.fzu.edu.cn/xsky.htm",
+    "category": "学术科研"
+  },
+  {
+    "college": "人文社会科学学院",
+    "base_url": "https://renwen.fzu.edu.cn/",
+    "url": "https://renwen.fzu.edu.cn/xsky/xsdt.htm",
+    "category": "学术科研"
+  },
+  {
+    "college": "人文社会科学学院",
+    "base_url": "https://renwen.fzu.edu.cn/",
+    "url": "https://renwen.fzu.edu.cn/xsgz/xgdt.htm",
+    "category": "学工动态"
+  },
+  {
+    "college": "人文社会科学学院",
+    "base_url": "https://renwen.fzu.edu.cn/",
+    "url": "https://renwen.fzu.edu.cn/xsgz/jyxx.htm",
+    "category": "就业信息"
+  },
+  {
+    "college": "梅努斯国际工程学院",
+    "base_url": "https://miec.fzu.edu.cn/",
+    "url": "https://miec.fzu.edu.cn/xydt/xydt.htm",
+    "category": "学院动态"
+  },
+  {
+    "college": "梅努斯国际工程学院",
+    "base_url": "https://miec.fzu.edu.cn/",
+    "url": "https://miec.fzu.edu.cn/xssw/xsdt.htm",
+    "category": "学生动态"
+  },
+  {
+    "college": "梅努斯国际工程学院",
+    "base_url": "https://miec.fzu.edu.cn/",
+    "url": "https://miec.fzu.edu.cn/hzjl.htm",
+    "category": "合作交流"
+  },
+  {
+    "college": "梅努斯国际工程学院",
+    "base_url": "https://miec.fzu.edu.cn/",
+    "url": "https://miec.fzu.edu.cn/xfjs/xfdt.htm",
+    "category": "学风动态"
+  },
+  {
+    "college": "梅努斯国际工程学院",
+    "base_url": "https://miec.fzu.edu.cn/",
+    "url": "https://miec.fzu.edu.cn/zsgz.htm",
+    "category": "招生工作"
+  },
+  {
+    "college": "梅努斯国际工程学院",
+    "base_url": "https://miec.fzu.edu.cn/",
+    "url": "https://miec.fzu.edu.cn/zsgz/zssc.htm",
+    "category": "招生手册"
+  },
+  {
+    "college": "医学院",
+    "base_url": "https://med.fzu.edu.cn/",
+    "url": "https://med.fzu.edu.cn/djgz/tzgg.htm",
+    "category": "通知公告"
+  },
+  {
+    "college": "未来技术学院",
+    "base_url": "https://future.fzu.edu.cn/",
+    "url": "https://future.fzu.edu.cn/djgz/dttz.htm",
+    "category": "动态通知"
+  },
+  {
+    "college": "未来技术学院",
+    "base_url": "https://future.fzu.edu.cn/",
+    "url": "https://future.fzu.edu.cn/xwzx/xwdt.htm",
+    "category": "新闻中心"
+  },
+  {
+    "college": "医工交叉研究院",
+    "base_url": "https://iime.fzu.edu.cn/",
+    "url": "https://iime.fzu.edu.cn/xwzx/yjydt.htm",
+    "category": "新闻中心"
+  },
+  {
+    "college": "体育教学研究部",
+    "base_url": "https://sports.fzu.edu.cn/",
+    "url": "https://sports.fzu.edu.cn/jsxl.htm",
+    "category": "竞赛训练"
+  },
+  {
+    "college": "体育教学研究部",
+    "base_url": "https://sports.fzu.edu.cn/",
+    "url": "https://sports.fzu.edu.cn/gzdt.htm",
+    "category": "工作动态"
+  }
+]

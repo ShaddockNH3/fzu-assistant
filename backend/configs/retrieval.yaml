@@ -1,0 +1,44 @@
+# 检索、权威度加权、时间衰减与断崖截断配置
+collection_name: "fzu_knowledge_v2"
+dense_top_k: 24
+bm25_top_k: 24
+rrf_k: 60
+final_top_k: 10
+qqbot_top_k: 5
+max_chunks_per_url: 2
+
+# 断崖截断参数：相对最高分低于阈值则丢弃尾部噪声
+min_evidence_score: 0.28
+cliff_ratio: 0.42
+max_retries: 1
+
+# 四级权威度权重（数值越高优先级越高）
+authority_weights:
+  firefly_overview: 1.00
+  fzu_notify: 0.90
+  fzu_wiki: 0.85
+  legacy_guide: 0.82
+  firefly_guide: 0.72
+  fzu_run_cm: 0.62
+  legacy_archive: 0.45
+
+# 权重融合系数（score = rrf_norm * w_rrf + auth_bonus + recency_bonus）
+rrf_weight: 0.68
+authority_bonus_weight: 0.22
+recency_bonus_weight: 0.10
+
+# 时间衰减半衰期（天）：动态通知强衰减，权威总介绍与百科极弱衰减
+half_life_days:
+  fzu_notify: 365
+  legacy_archive: 180
+  legacy_guide: 1200
+  fzu_run_cm: 730
+  firefly_overview: 1800
+  firefly_guide: 1200
+  fzu_wiki: 1800
+
+# 切分参数
+chunking:
+  max_chars: 720
+  overlap_chars: 80
+  min_chars: 24

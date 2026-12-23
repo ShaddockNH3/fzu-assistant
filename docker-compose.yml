@@ -1,0 +1,12 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: fzu-assistant-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - ./runtime/qdrant_server:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
