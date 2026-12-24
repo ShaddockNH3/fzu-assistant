@@ -6,6 +6,7 @@
 # Cloned upstream repos & local runtime artifacts
 /sources/
 /runtime/
+/dist_release/
 data/notify_snapshot.jsonl
 data/notify_attachments_backfill.jsonl
 data/attachment_manifest.jsonl

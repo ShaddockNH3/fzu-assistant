@@ -10,3 +10,43 @@ services:
       - ./runtime/qdrant_server:/qdrant/storage
     environment:
       QDRANT__SERVICE__GRPC_PORT: 6334
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        INSTALL_LIBREOFFICE: ${INSTALL_LIBREOFFICE:-0}
+    container_name: fzu-assistant-backend
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8008
+    ports:
+      - "127.0.0.1:8008:8008"
+    volumes:
+      - ./data:/app/data
+      - ./runtime:/app/runtime
+      - ./sources:/app/sources:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8008/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: fzu-assistant-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"

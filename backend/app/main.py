@@ -28,6 +28,29 @@ _ERROR_STATUS: dict[type[DomainError], int] = {
 }
 
 
+def _auto_seed_if_empty(container) -> None:
+    """首次启动空库兜底：自动导入随仓自带的 seed/archive（以及已存在的本地语料），避免开箱即空库。"""
+    import logging
+
+    logger = logging.getLogger(__name__)
+    try:
+        if container.repo.source_stats():
+            return
+        available = ["legacy_guide", "legacy_archive"]
+        if container.settings.resolve_path(container.settings.fzu_wiki_dir).exists():
+            available.append("fzu_wiki")
+        if container.settings.resolve_path(container.settings.fzu_run_cm_dir).exists():
+            available.append("fzu_run_cm")
+        if container.settings.resolve_path("./data/notify_snapshot.jsonl").exists():
+            available.append("fzu_notify")
+        if container.settings.resolve_path("./data/attachment_manifest.jsonl").exists():
+            available.append("fzu_notify_attach")
+        logger.info("检测到空知识库，开始自动导入本地可用数据源: %s", available)
+        container.ingest_pipeline.run(available)
+    except Exception:
+        logger.exception("首次启动自动导入失败，请稍后手动执行 app.cli ingest")
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     setup_logging()
     cfg = settings or Settings()
@@ -35,6 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.container = build_container(cfg)
+        _auto_seed_if_empty(app.state.container)
         scheduler = None
         if cfg.enable_scheduler:
             from apscheduler.schedulers.background import BackgroundScheduler
