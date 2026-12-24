@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class ChatOptions(BaseModel):
@@ -17,6 +17,14 @@ class ChatRequest(BaseModel):
     session_id: str = Field(default="default", min_length=1, max_length=128)
     user_profile: dict[str, str] = Field(default_factory=dict)
     options: ChatOptions = Field(default_factory=ChatOptions)
+
+    @field_validator("query")
+    @classmethod
+    def _reject_blank_query(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("query 不能为空白字符")
+        return cleaned
 
 
 class IngestRequest(BaseModel):
