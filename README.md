@@ -12,15 +12,14 @@
 
 > 说明：`firefly_overview` / `firefly_guide` 源自作者博文 [福州大学转专业总介绍](https://blog.attilio.cc/posts/fzu/overview/)，未单独提供本地克隆仓库，因此从零复现时可留空 `FIREFLY_FZU_DIR`；预建 Release 索引包里已包含对应切片。
 
-## 方案一：Docker Compose 一键部署（推荐服务器 / 完整运行）
+## 方案一：Docker Compose 一键部署（推荐，开箱即得完整 14.6 万片）
 
 ```bash
-cp .env.example .env                    # 填入大模型 API Key；建议同时设置 BOT_API_KEY / ADMIN_API_KEY
-docker compose up -d --build            # 启动 qdrant + backend (:8008) + frontend (:8080)
-# 可选：需解析老式 .doc 附件时改用 INSTALL_LIBREOFFICE=1 docker compose up -d --build
+cp .env.example .env                    # 填入大模型 API Key（已预填 Release 预建索引包地址，也可自行改）
+docker compose up -d --build            # 首次启动自动下载还原 SQLite + Qdrant 快照，并起前后端 (:8080)
 ```
 
-启动后访问 `http://localhost:8080`。若首次启动发现空库，后端会自动导入随仓 `data/seed/` 与 `data/archive/`（不会开箱即空）；若下载了 Release 预建索引包，可先执行 `python3 scripts/restore_release_data.py fzu-index-sanitized-YYYYMMDD.tar.gz`（免重爬、免重算向量），详见 [`docs/DATA_REPRODUCE.md`](docs/DATA_REPRODUCE.md)。
+启动后访问 `http://localhost:8080`。若未配置 `INDEX_PACK_URL` 或下载失败，会自动回退导入随仓 `data/seed/` + `data/archive/`（不会开箱即空）；数据与切分详情见 [`docs/DATA_REPRODUCE.md`](docs/DATA_REPRODUCE.md)。
 
 ## 方案二：本地原生部署（开发调试 / 可免 Docker）
 
@@ -63,7 +62,7 @@ cd ../frontend && pnpm install && pnpm dev   # 另开终端访问 http://localho
 | `OLLAMA_BASE_URL` / `VLLM_BASE_URL` | 本地端口 | 可选本地推理服务地址 |
 | `LOCAL_EMBEDDING_MODEL` | `BAAI/bge-small-zh-v1.5` | 免 GPU 本地 ONNX 向量模型（首次运行自动缓存） |
 | `QDRANT_URL` | 空 | 留空用本地嵌入式目录；Compose 下自动注入 `http://qdrant:6333` |
-| `FIREFLY_FZU_DIR` | 空 | 可选本地源（[转专业总介绍](https://blog.attilio.cc/posts/fzu/overview/)），从零复现可留空 |
+| `INDEX_PACK_URL` | Release `data-20261224` | 首次启动空库自动下载恢复的预建索引包（留空回退本地种子） |
 | `BOT_API_KEY` / `ADMIN_API_KEY` | 空 | 对外或生产部署务必配置强随机鉴权密钥 |
 | `ENABLE_SCHEDULER` | `0` | 设为 `1` 时启用每日定时任务（默认 `02:00`） |
 

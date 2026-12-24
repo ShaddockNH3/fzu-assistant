@@ -57,6 +57,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        try:
+            from app.core.bootstrap import try_restore_index_pack
+
+            try_restore_index_pack(cfg)
+        except Exception:
+            import logging
+
+            logging.getLogger(__name__).exception("自动下载/恢复预建索引包失败，将回退至本地种子自动导入")
         app.state.container = build_container(cfg)
         _auto_seed_if_empty(app.state.container)
         scheduler = None

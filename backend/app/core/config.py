@@ -62,6 +62,10 @@ class Settings(BaseSettings):
     crawl_cron_hour: int = 2
     crawl_cron_minute: int = 0
 
+    index_pack_url: str = ""
+    index_pack_sha256: str = ""
+    index_collection_name: str = "fzu_knowledge_v2"
+
     runtime_dir: Path = Field(default=RUNTIME_DIR)
 
     def resolve_path(self, raw: str) -> Path:
