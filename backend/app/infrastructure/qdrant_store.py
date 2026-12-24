@@ -88,6 +88,7 @@ class QdrantLocalStore:
             "review_status": c.review_status,
             "content_type": c.content_type,
             "confidence": c.confidence,
+            "extra": c.extra,
         }
 
     def _from_payload(self, p: dict[str, object]) -> DocumentChunk:
@@ -112,6 +113,7 @@ class QdrantLocalStore:
             review_status=str(p.get("review_status", "auto_approved")),  # type: ignore[arg-type]
             content_type=str(p.get("content_type", "markdown")),
             confidence=float(p.get("confidence", 1.0)),  # type: ignore[arg-type]
+            extra=dict(p.get("extra") or {}),  # type: ignore[arg-type]
         )
 
     def upsert(self, chunks: list[DocumentChunk], vectors: list[list[float]]) -> None:

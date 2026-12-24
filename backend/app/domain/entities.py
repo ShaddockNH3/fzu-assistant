@@ -70,6 +70,7 @@ class RawDocument:
     category: str = "general"
     section_prefix: str = ""
     attachments: list[dict[str, str]] = field(default_factory=list)
+    extra: dict[str, object] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -100,6 +101,7 @@ class Citation:
     authority_level: float
     score: float
     snippet: str
+    attachments: list[dict[str, str]] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -107,7 +109,7 @@ class GuardrailOutcome:
     """输入/输出护栏判定结果。"""
 
     action: Literal["allow", "block", "warn", "refuse"]
-    layer: Literal["rule", "whitelist", "llm", "citation"]
+    layer: Literal["rule", "whitelist", "llm", "citation", "output_leak"]
     reason: str
     whitelist_hit: bool = False
     unsupported_claims: list[str] = field(default_factory=list)

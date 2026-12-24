@@ -12,6 +12,7 @@ import {
   Trash2,
   CheckCircle2,
   AlertTriangle,
+  Paperclip,
 } from 'lucide-vue-next'
 import type { ChatMessage, Citation, TraceStep, GuardrailInfo } from '../types'
 import { NODE_LABELS, SOURCE_LABELS } from '../types'
@@ -313,27 +314,43 @@ function inspectMessage(msg: ChatMessage) {
           当前回答无外部引用依据。
         </div>
         <div v-else class="space-y-2.5">
-          <a
+          <div
             v-for="cite in activeCitations"
             :key="cite.id"
-            :href="cite.url"
-            target="_blank"
-            rel="noopener noreferrer"
             class="block p-3 rounded-xl surface-subtle-hover"
           >
-            <div class="flex items-start justify-between gap-2">
+            <a
+              :href="cite.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-start justify-between gap-2"
+            >
               <div class="text-xs font-semibold leading-snug">
                 [{{ cite.id }}] {{ cite.title }}
               </div>
               <ExternalLink class="w-3.5 h-3.5 shrink-0 opacity-50 mt-0.5" />
-            </div>
+            </a>
             <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-xs" style="color: var(--muted-text)">
               <span class="px-1.5 py-0.5 rounded" style="background-color: var(--chip-bg)">{{ SOURCE_LABELS[cite.source] || cite.source }}</span>
               <span v-if="cite.publish_date">{{ cite.publish_date }}</span>
               <span class="tabular-nums">分 {{ cite.score.toFixed(2) }}</span>
             </div>
             <p class="mt-1.5 text-xs line-clamp-2 opacity-80">{{ cite.snippet }}</p>
-          </a>
+            <div v-if="cite.attachments?.length" class="mt-2 pt-2 border-t divider-hairline space-y-1">
+              <a
+                v-for="(att, aIdx) in cite.attachments.slice(0, 4)"
+                :key="aIdx"
+                :href="att.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-1.5 text-xs hover:underline"
+                style="color: var(--primary-text)"
+              >
+                <Paperclip class="w-3 h-3 shrink-0" />
+                <span class="truncate">{{ att.name }}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </aside>

@@ -16,6 +16,7 @@ max_retries: 1
 authority_weights:
   firefly_overview: 1.00
   fzu_notify: 0.90
+  fzu_notify_attach: 0.86
   fzu_wiki: 0.85
   legacy_guide: 0.82
   firefly_guide: 0.72
@@ -30,12 +31,36 @@ recency_bonus_weight: 0.10
 # 时间衰减半衰期（天）：动态通知强衰减，权威总介绍与百科极弱衰减
 half_life_days:
   fzu_notify: 365
+  fzu_notify_attach: 365
   legacy_archive: 180
   legacy_guide: 1200
   fzu_run_cm: 730
   firefly_overview: 1800
   firefly_guide: 1200
   fzu_wiki: 1800
+
+# 常青来源：即使提问涉及特定年份也不做年份硬过滤
+evergreen_sources:
+  - firefly_overview
+  - firefly_guide
+  - fzu_wiki
+  - legacy_guide
+
+# 软年份偏好与当年新通知补召回参数
+recent_sources:
+  - fzu_notify
+  - fzu_notify_attach
+prefer_year_bonus: 0.14
+recent_boost_bonus: 0.12
+prefer_year_extra_k: 18
+rerank_blend_weight: 0.52
+yearly_collapse_keep: 2
+
+# 独立学院降权（用户未显式提及该学院时降低校本部答案被污染的概率）
+affiliated_college_keywords:
+  - 至诚学院
+  - fdzcxy.edu.cn
+affiliated_college_penalty: 0.45
 
 # 切分参数
 chunking:

@@ -1,3 +1,9 @@
+export interface AttachmentItem {
+  name: string
+  url: string
+  ext?: string
+}
+
 export interface Citation {
   id: number
   doc_id: string
@@ -9,6 +15,7 @@ export interface Citation {
   authority_level: number
   score: number
   snippet: string
+  attachments?: AttachmentItem[]
 }
 
 export interface TraceStep {
@@ -125,6 +132,7 @@ export interface EvalReport {
 export const SOURCE_LABELS: Record<string, string> = {
   firefly_overview: '转专业总介绍（权威）',
   fzu_notify: '教务/学院通知',
+  fzu_notify_attach: '通知附件正文',
   fzu_wiki: 'FZU Wiki 百科',
   legacy_guide: '办事指南',
   legacy_archive: '历史通知归档（2002-2025）',

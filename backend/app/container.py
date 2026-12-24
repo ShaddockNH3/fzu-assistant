@@ -13,6 +13,7 @@ from app.infrastructure.local_embedding import FastEmbedLocalProvider
 from app.infrastructure.openai_provider import OpenAISlotProvider
 from app.infrastructure.qdrant_store import QdrantLocalStore
 from app.infrastructure.reranker import HybridLexicalReranker
+from app.infrastructure.sources.attachment_source import FzuNotifyAttachmentsSource
 from app.infrastructure.sources.markdown_source import (
     FireflyGuidesSource,
     FireflyOverviewSource,
@@ -90,6 +91,11 @@ def build_container(settings: Settings | None = None) -> AppContainer:
         "fzu_notify": FzuNotifyCrawlerSource(
             authority_level=float(auth_weights.get("fzu_notify", 0.90)),
             snapshot_path=cfg.resolve_path("./data/notify_snapshot.jsonl"),
+        ),
+        "fzu_notify_attach": FzuNotifyAttachmentsSource(
+            manifest_path=cfg.resolve_path("./data/attachment_manifest.jsonl"),
+            texts_path=cfg.resolve_path("./data/attachment_texts.jsonl"),
+            authority_level=float(auth_weights.get("fzu_notify_attach", 0.86)),
         ),
     }
     ingest_pipeline = IngestPipeline(

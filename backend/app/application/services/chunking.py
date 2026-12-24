@@ -110,6 +110,26 @@ def extract_date(text: str, fallback: str | None = None) -> str | None:
     return fallback
 
 
+def _split_markdown_table(block: str, max_chars: int) -> list[str]:
+    """按行切分超长 Markdown 表格，每个分片都保留表头与分隔行避免丢失列名。"""
+    lines = [ln for ln in block.splitlines() if ln.strip()]
+    if len(lines) < 3 or not lines[0].lstrip().startswith("|") or "---" not in lines[1]:
+        return []
+    header = f"{lines[0]}\n{lines[1]}"
+    chunks: list[str] = []
+    cur = header
+    for row in lines[2:]:
+        candidate = f"{cur}\n{row}"
+        if len(candidate) <= max_chars or cur == header:
+            cur = candidate
+        else:
+            chunks.append(cur)
+            cur = f"{header}\n{row}"
+    if cur and cur != header:
+        chunks.append(cur)
+    return chunks
+
+
 def _split_oversized(body: str, max_chars: int, overlap_chars: int) -> list[str]:
     if len(body) <= max_chars:
         return [body]
@@ -117,7 +137,7 @@ def _split_oversized(body: str, max_chars: int, overlap_chars: int) -> list[str]
     chunks: list[str] = []
     current = ""
     for para in paragraphs:
-        # 表格或单个长段落尽量不从中间腰斩
+        # 表格或单个长段落尽量不从中间腰斩；超长表格按行切分并保留表头
         if len(current) + len(para) + 2 <= max_chars:
             current = f"{current}\n\n{para}" if current else para
         else:
@@ -125,11 +145,16 @@ def _split_oversized(body: str, max_chars: int, overlap_chars: int) -> list[str]
                 chunks.append(current)
                 tail = current[-overlap_chars:] if overlap_chars > 0 and not current.lstrip().startswith("|") else ""
                 current = f"{tail}\n{para}".strip() if tail else para
-            else:
-                # 极端超长单段硬切分
-                for start in range(0, len(para), max_chars - overlap_chars):
-                    chunks.append(para[start : start + max_chars])
+                if len(current) <= max_chars:
+                    continue
+                # 当前 para 依然超长，先剥离 tail 再切分 para
                 current = ""
+            table_parts = _split_markdown_table(para, max_chars)
+            if table_parts:
+                chunks.extend(table_parts)
+            else:
+                for start in range(0, len(para), max(1, max_chars - overlap_chars)):
+                    chunks.append(para[start : start + max_chars])
     if current:
         chunks.append(current)
     return chunks
@@ -173,12 +198,15 @@ def chunk_raw_document(raw: RawDocument, cfg: dict[str, Any]) -> list[DocumentCh
     pub_date = extract_date(body[:400], meta.get("published") or meta.get("date") or raw.publish_date)
     norm_url = normalize_url(raw.url)
 
-    # 非 Markdown 文档（如教务通知、办事指南）优先整条或按段落切分
+    # 非 Markdown 文档（如教务通知、办事指南、附件正文）优先整条或按段落切分
     if raw.content_type not in {"markdown", "mdx"}:
         cleaned, dep_notes = extract_deprecated_segments(body)
         if not cleaned or len(cleaned) < min_chars:
             return []
         parts = _split_oversized(cleaned, max_chars, overlap_chars)
+        base_extra = dict(raw.extra) if raw.extra else {}
+        if raw.attachments and "attachments" not in base_extra:
+            base_extra["attachments"] = raw.attachments
         chunks: list[DocumentChunk] = []
         for idx, part in enumerate(parts):
             sec_path = raw.section_prefix or doc_title
@@ -201,7 +229,7 @@ def chunk_raw_document(raw: RawDocument, cfg: dict[str, Any]) -> list[DocumentCh
                     cross_refs=_CROSS_REF_RE.findall(part),
                     aliases=_build_aliases(doc_title, part, raw.source),
                     content_type=raw.content_type,
-                    extra={"attachments": raw.attachments} if raw.attachments else {},
+                    extra=dict(base_extra),
                 )
             )
         return chunks

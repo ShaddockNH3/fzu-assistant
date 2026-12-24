@@ -7,6 +7,9 @@
 /sources/
 /runtime/
 data/notify_snapshot.jsonl
+data/notify_attachments_backfill.jsonl
+data/attachment_manifest.jsonl
+data/attachment_texts.jsonl
 *.db
 *.sqlite
 *.sqlite3

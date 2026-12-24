@@ -7,7 +7,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -22,7 +22,29 @@ _PUB_LABEL_RE = re.compile(r"(?:发布时间|发布日期|时间|日期)\s*[:：
 _COUNTDOWN_NEXT_RE = re.compile(r"^(.*)/(\d+)\.htm$")
 _WEBPLUS_NEXT_RE = re.compile(r"^(.*)/list(\d+)\.htm$")
 _PAGENUM_RE = re.compile(r"PAGENUM=(\d+)", re.IGNORECASE)
-_ATTACHMENT_EXTS = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".zip", ".rar")
+_ATTACHMENT_EXTS = (
+    ".pdf",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".wps",
+    ".et",
+    ".dps",
+    ".ppt",
+    ".pptx",
+    ".csv",
+    ".txt",
+    ".zip",
+    ".rar",
+    ".7z",
+)
+_DOWNLOAD_ENDPOINT_RE = re.compile(
+    r"(?:download\.jsp|downloadattach|attachdown|filedownload|downloadfile)",
+    re.IGNORECASE,
+)
+_QUERY_EXT_RE = re.compile(r"(?:^|&)e=(\.[a-z0-9]{2,5})(?:&|$)", re.IGNORECASE)
+_NOISE_ATTACH_NAMES = {"下载", "点击下载", "附件", "此处下载", "点击此处下载", "立即下载"}
 
 _MAX_VALID_DATE = date.today() + timedelta(days=7)
 _EXTRA_TARGETS_PATH = Path(__file__).resolve().parents[3] / "configs" / "notify_extra_targets.json"
@@ -247,6 +269,112 @@ def _is_next_label(label: str) -> bool:
     return cleaned in {"下页", "下一页", "下一页>", "下一页>>", "下页>", "下页>>", "Next"} or cleaned.startswith(("下页", "下一页"))
 
 
+def _infer_attachment_ext(href: str, text: str = "") -> str:
+    low_path = href.lower().split("#")[0].split("?")[0]
+    for ext in _ATTACHMENT_EXTS:
+        if low_path.endswith(ext):
+            return ext
+    if "?" in href:
+        qm = _QUERY_EXT_RE.search(href.split("?", 1)[1])
+        if qm and qm.group(1).lower() in _ATTACHMENT_EXTS:
+            return qm.group(1).lower()
+    low_text = text.strip().lower()
+    for ext in _ATTACHMENT_EXTS:
+        if low_text.endswith(ext):
+            return ext
+    return ""
+
+
+def _is_attachment_link(href: str, text: str = "") -> bool:
+    cleaned = href.strip()
+    if not cleaned or cleaned.startswith(("javascript:", "#", "mailto:")):
+        return False
+    low = cleaned.lower()
+    if "sso.fzu.edu.cn" in low or "clogin.jsp" in low:
+        return False
+    if _infer_attachment_ext(cleaned, text):
+        return True
+    if _DOWNLOAD_ENDPOINT_RE.search(low):
+        qs = parse_qs(urlparse(cleaned).query)
+        # 博达/VSB 标准附件接口必须带文件标识或 DownloadAttachUrl，避免误匹配模板 JS 链接
+        if (
+            "wbfileid" in qs
+            or "fileid" in qs
+            or "downloadattachurl" in low
+            or "downloadfile" in low
+            or "attachdown" in low
+        ):
+            return True
+    return False
+
+
+def _clean_attachment_name(raw_name: str, full_url: str) -> str:
+    name = re.sub(r"\s+", " ", raw_name).strip()
+    name = name.lstrip("/").strip("【】[] ")
+    if not name or name in _NOISE_ATTACH_NAMES:
+        tail = urlparse(full_url).path.rsplit("/", 1)[-1]
+        if tail and tail.lower() not in {"download.jsp", "download", ""}:
+            name = tail
+        else:
+            name = name or "未命名附件"
+    return name[:180]
+
+
+def _attachment_dedup_key(full_url: str) -> str:
+    parsed = urlparse(full_url)
+    host = parsed.netloc.lower()
+    path = parsed.path.lower()
+    if "download.jsp" in path:
+        qs = parse_qs(parsed.query)
+        wbfileid = (qs.get("wbfileid") or [""])[0]
+        owner = (qs.get("owner") or [""])[0]
+        if wbfileid:
+            return f"vsb|{host}|{owner}|{wbfileid}"
+    return f"{host}{parsed.path}" + (f"?{parsed.query}" if parsed.query else "")
+
+
+def extract_attachments(detail_html: bytes | str, page_url: str, body_el: Any = None) -> list[dict[str, str]]:
+    """全页提取通知附件（覆盖正文内直链 + VSB 正文外 download.jsp 附件区），按 URL/wbfileid 去重。"""
+    soup = BeautifulSoup(detail_html, "lxml") if body_el is None else None
+    if soup is not None:
+        for tag in soup(["script", "style", "noscript"]):
+            tag.decompose()
+        roots: list[Any] = [soup]
+    else:
+        root_soup = body_el.find_parent("[document]") or body_el
+        roots = [body_el]
+        if root_soup is not body_el:
+            roots.append(root_soup)
+
+    attachments: list[dict[str, str]] = []
+    seen_keys: set[str] = set()
+    for root in roots:
+        for a in root.find_all("a", href=True):
+            # 跳过导航/页头/页脚里的全局下载入口
+            if any(p.name in {"nav", "header", "footer"} for p in a.parents):
+                continue
+            href = str(a["href"]).strip()
+            raw_text = a.get_text(" ", strip=True)
+            title_attr = str(a.get("title") or "").strip()
+            label = raw_text if len(raw_text) >= len(title_attr) else title_attr
+            if not _is_attachment_link(href, label):
+                continue
+            full_url = urljoin(page_url, href)
+            if not full_url.startswith("http"):
+                continue
+            dedup_key = _attachment_dedup_key(full_url)
+            if dedup_key in seen_keys:
+                continue
+            seen_keys.add(dedup_key)
+            ext = _infer_attachment_ext(full_url, label)
+            name = _clean_attachment_name(label, full_url)
+            entry: dict[str, str] = {"name": name, "url": full_url}
+            if ext:
+                entry["ext"] = ext
+            attachments.append(entry)
+    return attachments
+
+
 def _extract_detail(detail_html: bytes, page_url: str, list_date: str | None = None) -> tuple[str, str | None, list[dict[str, str]]]:
     soup = BeautifulSoup(detail_html, "lxml")
     for tag in soup(["script", "style", "noscript"]):
@@ -292,17 +420,8 @@ def _extract_detail(detail_html: bytes, page_url: str, list_date: str | None = N
         header_txt = soup.get_text(" ", strip=True)[:1000]
         detail_date = _extract_date(header_txt, prefer_label=True)
 
-    attachments: list[dict[str, str]] = []
-    if body_el:
-        for a in body_el.find_all("a", href=True):
-            href = a["href"].strip()
-            if any(href.lower().split("?")[0].endswith(ext) for ext in _ATTACHMENT_EXTS):
-                attachments.append(
-                    {
-                        "name": a.get_text(strip=True) or href.split("/")[-1],
-                        "url": urljoin(page_url, href),
-                    }
-                )
+    # 先扫正文内，再扫全页以覆盖 VSB 正文外 <li>附件【download.jsp?...】</li>
+    attachments = extract_attachments(detail_html, page_url, body_el=body_el or soup)
     return text[:60000], (list_date or detail_date), attachments
 
 
@@ -447,6 +566,7 @@ class FzuNotifyCrawlerSource:
         timeout_s: float = 12.0,
         authority_level: float = 0.90,
         snapshot_path: Path | None = None,
+        backfill_path: Path | None = None,
         use_snapshot_if_exists: bool = True,
         global_concurrency: int = 32,
         per_host_concurrency: int = 4,
@@ -456,12 +576,32 @@ class FzuNotifyCrawlerSource:
         self.timeout_s = timeout_s
         self.authority_level = authority_level
         self.snapshot_path = snapshot_path
+        self.backfill_path = backfill_path or (
+            snapshot_path.parent / "notify_attachments_backfill.jsonl" if snapshot_path else None
+        )
         self.use_snapshot_if_exists = use_snapshot_if_exists
         self.global_concurrency = global_concurrency
         self.per_host_concurrency = per_host_concurrency
         self.max_pages_per_target = max_pages_per_target
 
+    def _load_backfill_overlay(self) -> dict[str, list[dict[str, str]]]:
+        if not self.backfill_path or not self.backfill_path.exists():
+            return {}
+        overlay: dict[str, list[dict[str, str]]] = {}
+        with self.backfill_path.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                url = str(rec.get("url", ""))
+                atts = rec.get("attachments") or []
+                if url and isinstance(atts, list) and atts:
+                    overlay[url] = atts
+        return overlay
+
     def load_snapshot(self, path: Path) -> list[RawDocument]:
+        overlay = self._load_backfill_overlay()
         docs: list[RawDocument] = []
         seen: set[str] = set()
         with path.open("r", encoding="utf-8") as fh:
@@ -474,7 +614,23 @@ class FzuNotifyCrawlerSource:
                 if not url or url in seen:
                     continue
                 seen.add(url)
-                docs.append(_dict_to_raw(rec))
+                doc = _dict_to_raw(rec)
+                patched = overlay.get(url)
+                if patched:
+                    merged: list[dict[str, str]] = []
+                    seen_keys: set[str] = set()
+                    for a in [*doc.attachments, *patched]:
+                        if not isinstance(a, dict) or not a.get("url"):
+                            continue
+                        k = _attachment_dedup_key(str(a["url"]))
+                        if k not in seen_keys:
+                            seen_keys.add(k)
+                            merged.append(dict(a))
+                    doc.attachments = merged
+                    if "- 附件：" not in doc.content and merged:
+                        att_lines = "\n".join(f"- 附件：{a.get('name', '附件')}（{a['url']}）" for a in merged)
+                        doc.content = f"{doc.content}\n\n{att_lines}"
+                docs.append(doc)
         return docs
 
     async def _fetch_bytes(

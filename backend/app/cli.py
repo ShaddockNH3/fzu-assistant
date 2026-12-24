@@ -21,6 +21,12 @@ def main() -> None:
     p_ing.add_argument("--force", action="store_true", help="忽略 Hash 强制重建")
     p_ing.add_argument("--include-crawl", action="store_true", help="同时抓取线上教务/学院通知")
 
+    p_att = sub.add_parser("backfill-attachments", help="增量回填漏抓的附件链接并按三档规则下载解析高价值附件")
+    p_att.add_argument("--mode", choices=["links", "download", "all"], default="all")
+    p_att.add_argument("--years", nargs="*", default=["2025", "2026"], help="限定回填年份，默认 2025 2026")
+    p_att.add_argument("--limit", type=int, default=None, help="调试用数量上限")
+    p_att.add_argument("--include-on-demand", action="store_true", help="同时解析 T3 表格类附件")
+
     p_eval = sub.add_parser("eval", help="运行检索消融与护栏规则评测")
     p_eval.add_argument("--out", default=str(PROJECT_ROOT / "docs" / "BENCHMARK.md"))
 
@@ -43,7 +49,7 @@ def main() -> None:
         if sources is None:
             sources = ["firefly_overview", "firefly_guide", "fzu_wiki", "fzu_run_cm", "legacy_guide", "legacy_archive"]
             if args.include_crawl:
-                sources.append("fzu_notify")
+                sources.extend(["fzu_notify", "fzu_notify_attach"])
         task = container.ingest_pipeline.run(sources, force_reindex=args.force)
         print(
             json.dumps(
@@ -64,6 +70,41 @@ def main() -> None:
                 indent=2,
             )
         )
+    elif args.cmd == "backfill-attachments":
+        from app.infrastructure.attachments import (
+            backfill_missing_attachment_links,
+            download_and_parse_attachments,
+        )
+
+        snapshot_path = container.settings.resolve_path("./data/notify_snapshot.jsonl")
+        backfill_path = container.settings.resolve_path("./data/notify_attachments_backfill.jsonl")
+        manifest_path = container.settings.resolve_path("./data/attachment_manifest.jsonl")
+        texts_path = container.settings.resolve_path("./data/attachment_texts.jsonl")
+        years_set = {str(y) for y in args.years} if args.years else None
+
+        output: dict[str, object] = {"mode": args.mode, "years": sorted(years_set) if years_set else "all"}
+        if args.mode in {"links", "all"}:
+            output["links"] = asyncio.run(
+                backfill_missing_attachment_links(
+                    snapshot_path=snapshot_path,
+                    backfill_path=backfill_path,
+                    years=years_set,
+                    limit=args.limit,
+                )
+            )
+        if args.mode in {"download", "all"}:
+            output["download"] = asyncio.run(
+                download_and_parse_attachments(
+                    snapshot_path=snapshot_path,
+                    backfill_path=backfill_path,
+                    manifest_path=manifest_path,
+                    texts_path=texts_path,
+                    years=years_set,
+                    include_on_demand=args.include_on_demand,
+                    limit=args.limit,
+                )
+            )
+        print(json.dumps(output, ensure_ascii=False, indent=2))
     elif args.cmd == "eval":
         from pathlib import Path
 
