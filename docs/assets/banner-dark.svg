@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <title>fzu-assistant — 福州大学私有 RAG 问答助手</title>
+  <defs>
+    <linearGradient id="bg-fzu_assistant_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151116"/>
+      <stop offset="100%" stop-color="#1d151b"/>
+    </linearGradient>
+    <radialGradient id="glow1-fzu_assistant_dark" cx="14%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#d96c84" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#d96c84" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2-fzu_assistant_dark" cx="92%" cy="90%" r="48%">
+      <stop offset="0%" stop-color="#8a60c9" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#8a60c9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-fzu_assistant_dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <clipPath id="clip-fzu_assistant_dark">
+      <rect x="0" y="0" width="1200" height="320" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip-fzu_assistant_dark)">
+    <rect width="1200" height="320" fill="url(#bg-fzu_assistant_dark)"/>
+    <rect width="1200" height="320" fill="url(#dots-fzu_assistant_dark)"/>
+    <rect width="1200" height="320" fill="url(#glow1-fzu_assistant_dark)"/>
+    <rect width="1200" height="320" fill="url(#glow2-fzu_assistant_dark)"/>
+    <rect x="0" y="0" width="8" height="320" fill="#e87a93"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="318" rx="21" fill="none" stroke="#3d2c34" stroke-width="1.5"/>
+
+  <!-- Left Title Block -->
+  <circle cx="64" cy="70" r="4.5" fill="#e87a93"/>
+  <text x="79" y="75" font-size="15" font-weight="600" letter-spacing="0.3" fill="#cf95a5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">ShaddockNH3 / fzu-assistant</text>
+
+  <text x="58" y="142" font-size="56" font-weight="800" letter-spacing="-1" fill="#f8eff2">fzu-assistant</text>
+  <text x="58" y="184" font-size="21" font-weight="600" fill="#decbd2">福州大学私有 RAG 问答助手</text>
+  <text x="58" y="212" font-size="14.5" font-weight="500" fill="#a8919a">Qdrant + FTS5 双路检索 · 14.6 万片预建索引 · 双渠道接入</text>
+
+  <!-- Tech Tags -->
+  <rect x="58" y="236" width="127" height="32" rx="16" fill="#271b21" stroke="#4a333e" stroke-width="1"/><text x="121.5" y="257" font-size="13" font-weight="600" text-anchor="middle" fill="#f3b0c0">FastAPI + Vue</text><rect x="197" y="236" width="127" height="32" rx="16" fill="#271b21" stroke="#4a333e" stroke-width="1"/><text x="260.5" y="257" font-size="13" font-weight="600" text-anchor="middle" fill="#f3b0c0">Qdrant + FTS5</text><rect x="336" y="236" width="88" height="32" rx="16" fill="#271b21" stroke="#4a333e" stroke-width="1"/><text x="380.0" y="257" font-size="13" font-weight="600" text-anchor="middle" fill="#f3b0c0">BGE ONNX</text><rect x="436" y="236" width="73" height="32" rx="16" fill="#271b21" stroke="#4a333e" stroke-width="1"/><text x="472.5" y="257" font-size="13" font-weight="600" text-anchor="middle" fill="#f3b0c0">Docker</text>
+
+  <!-- Right Stats Card -->
+  <rect x="844" y="36" width="308" height="248" rx="18" fill="#1c151a" stroke="#3a2931" stroke-width="1.5"/>
+  <rect x="876" y="36" width="52" height="3.5" rx="1.75" fill="#e87a93"/>
+  <text x="876" y="84" font-size="22" font-weight="800" fill="#f5d7de">14.6 万片</text><text x="876" y="106" font-size="12.5" font-weight="500" fill="#ad949e">预建双路检索索引</text><line x1="876" y1="126" x2="1120" y2="126" stroke="#34242b" stroke-width="1"/><text x="876" y="158" font-size="22" font-weight="800" fill="#f5d7de">CPU 可跑</text><text x="876" y="180" font-size="12.5" font-weight="500" fill="#ad949e">本地 ONNX 向量检索</text><line x1="876" y1="200" x2="1120" y2="200" stroke="#34242b" stroke-width="1"/><text x="876" y="232" font-size="22" font-weight="800" fill="#f5d7de">Web + QQ</text><text x="876" y="254" font-size="12.5" font-weight="500" fill="#ad949e">SSE 工作台与机器人</text>
+</svg>

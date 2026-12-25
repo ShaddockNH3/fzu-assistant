@@ -13,7 +13,6 @@
 
   <rect width="1120" height="320" rx="18" fill="#f8f5f6"/>
   <text x="36" y="42" font-size="16" font-weight="700" fill="#2f2428">fzu-assistant：福州大学私有 RAG 问答系统架构</text>
-  <text x="1084" y="42" font-size="12" text-anchor="end" fill="#8a747c">Editable: docs/assets/architecture.drawio</text>
 
   <!-- Source -->
   <rect x="36" y="96" width="166" height="92" rx="14" fill="#ffffff" stroke="#e4c7ce" stroke-width="1.5"/>

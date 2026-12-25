@@ -3,7 +3,11 @@
 > 福大私有 RAG 问答助手 —— 双路检索、14.6 万片预建索引、Web SSE 工作台与 QQBot 接入。
 
 <p align="center">
-  <img src="https://socialify.git.ci/ShaddockNH3/fzu-assistant/image?custom_language=Python%20%2B%20Vue&amp;custom_description=%E7%A6%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E7%A7%81%E6%9C%89+RAG+%E9%97%AE%E7%AD%94%E7%B3%BB%E7%BB%9F+%E2%80%94+Qdrant+%2B+FTS5+%E5%8F%8C%E8%B7%AF%E6%A3%80%E7%B4%A2+%C2%B7+14.6+%E4%B8%87%E7%89%87%E5%BC%80%E7%AE%B1%E5%8D%B3%E7%94%A8&amp;description=1&amp;font=JetBrains+Mono&amp;forks=1&amp;issues=1&amp;language=1&amp;name=1&amp;owner=1&amp;stargazers=1&amp;theme=Auto" width="640" height="320" alt="fzu-assistant" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.svg" />
+    <img src="./docs/assets/banner-light.svg" width="820" alt="fzu-assistant" />
+  </picture>
 </p>
 
 <p align="center">
@@ -31,8 +35,6 @@ fzu-assistant 是基于 FastAPI、LangGraph、Qdrant 与 SQLite FTS5 构建的�
 ## 🧭 架构总览
 
 ![fzu-assistant 私有 RAG 问答架构](docs/assets/architecture.svg)
-
-可编辑源文件：[docs/assets/architecture.drawio](./docs/assets/architecture.drawio)（可用 draw.io 或 VS Code Draw.io 插件直接打开调整）。
 
 ## ✨ 核心特性
 
