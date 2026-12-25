@@ -53,7 +53,7 @@ class Settings(BaseSettings):
     langfuse_secret_key: str = ""
     langfuse_host: str = "https://cloud.langfuse.com"
 
-    firefly_fzu_dir: str = "/Users/shaddocknh3/Desktop/github/Firefly/src/content/posts/fzu"
+    firefly_fzu_dir: str = ""
     fzu_wiki_dir: str = "./sources/fzu-wiki/content"
     fzu_run_cm_dir: str = "./sources/fzu-run/docs/change-major"
     legacy_guides_dir: str = "./data/seed"
