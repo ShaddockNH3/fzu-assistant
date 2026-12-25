@@ -1,7 +1,5 @@
 # fzu-assistant
 
-> 福大私有 RAG 问答助手 —— 双路检索、14.6 万片预建索引、Web SSE 工作台与 QQBot 接入。
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
@@ -11,11 +9,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/FastAPI-LangGraph-009688?logo=fastapi&amp;logoColor=white" alt="FastAPI and LangGraph" />
-  <img src="https://img.shields.io/badge/Qdrant-SQLite%20FTS5-DC244C" alt="Qdrant and SQLite FTS5" />
-  <img src="https://img.shields.io/badge/BGE-ONNX%20CPU-4A90E2" alt="BGE ONNX CPU" />
+  <img src="https://img.shields.io/badge/Python-%3E%3D3.12-3776AB?logo=python&amp;logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vuedotjs&amp;logoColor=white" alt="Vue 3.5" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&amp;logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?logo=langgraph&amp;logoColor=white" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/Qdrant-DC244C?logo=qdrant&amp;logoColor=white" alt="Qdrant" />
+  <img src="https://img.shields.io/badge/SQLite%20FTS5-003B57?logo=sqlite&amp;logoColor=white" alt="SQLite FTS5" />
   <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&amp;logoColor=white" alt="Docker ready" />
-  <img src="https://img.shields.io/badge/License-MIT-d97b8f" alt="MIT License" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-d97b8f" alt="MIT License" /></a>
 </p>
 
 <p align="center">
