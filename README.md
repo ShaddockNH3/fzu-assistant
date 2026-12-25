@@ -3,31 +3,27 @@
 福大助手：基于 FastAPI、LangGraph、Qdrant 与 SQLite FTS5 的福州大学私有 RAG 问答系统，支持 Web SSE 工作台与 QQBot HTTP 接入。
 
 ```text
-多源语料（fzu-wiki · fzu-run 转专业 · 教务/学院通知与附件 · 可选个人文档）
+多源语料（fzu-wiki · fzu-run 转专业 · 教务/学院通知与附件 · 博文/可选个人文档）
   → 确定性清洗（URL 规范化 / 去重 / 删除线过期隔离 / 附件三档分流与脱敏 / Hash 增量）
   → 双书架索引（Qdrant 向量 + SQLite FTS5 字段加权 BM25）
   → FastAPI + LangGraph（L1 规则护栏 → 白名单/LLM 分类 → 意图路由 → 混合检索/权威+时间加权/重排/断崖截断 → 生成 → 输出核查）
   → 双渠道输出：POST /api/chat（QQBot JSON）· POST /api/chat/stream（Web SSE）
 ```
 
-> 说明：`firefly_overview` / `firefly_guide` 源自作者博文 [福州大学转专业总介绍](https://blog.attilio.cc/posts/fzu/overview/)，未单独提供本地克隆仓库，因此从零复现时可留空 `FIREFLY_FZU_DIR`；预建 Release 索引包里已包含对应切片。
+## 快速开始
 
-## 方案一：Docker Compose 一键部署（推荐，开箱即得完整 14.6 万片）
+### 方案一：Docker Compose 一键部署（推荐，开箱即得完整 14.6 万片）
 
 ```bash
 cp .env.example .env                    # 填入大模型 API Key（已预填 Release 预建索引包地址，也可自行改）
 docker compose up -d --build            # 首次启动自动下载还原 SQLite + Qdrant 快照，并起前后端 (:8080)
 ```
 
-启动后访问 `http://localhost:8080`。若未配置 `INDEX_PACK_URL` 或下载失败，会自动回退导入随仓 `data/seed/` + `data/archive/`（不会开箱即空）；数据与切分详情见 [`docs/DATA_REPRODUCE.md`](docs/DATA_REPRODUCE.md)。
+启动后访问 `http://localhost:8080`。未配置 `INDEX_PACK_URL` 或下载失败时会自动回退导入随仓 `data/seed/` + `data/archive/`。
 
-> 国内服务器可选加速与离线恢复：
->
-> - 在 `.env` 中设置 `PYPI_MIRROR=https://pypi.tuna.tsinghua.edu.cn/simple` 与 `NPM_REGISTRY=https://registry.npmmirror.com`，避免卡在 `files.pythonhosted.org` / `registry.npmjs.org`。
-> - 若 GitHub Release 下载慢，可提前把 `fzu-index-sanitized-*.tar.gz` 放入 `./dist_release/`（或设 `INDEX_PACK_PATH`），启动时会自动优先离线恢复并流式解压（常驻磁盘约 4～5 GB，首次自解压峰值建议 ≥ 6 GB）。
-> - 如需经代理拉取索引包，可在 `.env` 中配置 `HTTP_PROXY` / `HTTPS_PROXY`（默认已把 `localhost,127.0.0.1,qdrant,backend` 列入 `NO_PROXY`）。
+> 国内加速 / 离线恢复：`.env` 可设 `PYPI_MIRROR=https://pypi.tuna.tsinghua.edu.cn/simple` 与 `NPM_REGISTRY=https://registry.npmmirror.com`；可将 `fzu-index-sanitized-*.tar.gz` 放入 `./dist_release/`（或设 `INDEX_PACK_PATH`）优先离线恢复（常驻 4～5 GB，解压峰值建议 ≥ 6 GB）；如需代理拉取可配置 `HTTP_PROXY` / `HTTPS_PROXY`。
 
-## 方案二：本地原生部署（开发调试 / 可免 Docker）
+### 方案二：本地原生部署（开发调试 / 可免 Docker）
 
 ```bash
 cp .env.example .env                    # QDRANT_URL 留空即回退本地嵌入式目录 runtime/qdrant
@@ -45,6 +41,8 @@ uv run uvicorn app.main:app --host 0.0.0.0 --port 8008
 
 cd ../frontend && pnpm install && pnpm dev   # 另开终端访问 http://localhost:5173
 ```
+
+> 语料复现说明：`firefly_overview` / `firefly_guide` 源自 [福州大学转专业总介绍](https://blog.attilio.cc/posts/fzu/overview/)，无独立克隆仓库；从零复现时 `FIREFLY_FZU_DIR` 留空即可（预建 Release 索引包已包含对应切片）。完整数据源与切分参数见 [`docs/DATA_REPRODUCE.md`](docs/DATA_REPRODUCE.md)。
 
 ## 主要接口
 
@@ -68,16 +66,15 @@ cd ../frontend && pnpm install && pnpm dev   # 另开终端访问 http://localho
 | `OLLAMA_BASE_URL` / `VLLM_BASE_URL` | 本地端口 | 可选本地推理服务地址 |
 | `LOCAL_EMBEDDING_MODEL` | `BAAI/bge-small-zh-v1.5` | 免 GPU 本地 ONNX 向量模型（首次运行自动缓存） |
 | `QDRANT_URL` | 空 | 留空用本地嵌入式目录；Compose 下自动注入 `http://qdrant:6333` |
-| `INDEX_PACK_URL` | Release `data-20261224` | 首次启动空库自动下载恢复的预建索引包（留空回退本地种子；另支持 `INDEX_PACK_FALLBACK_URL`） |
-| `INDEX_PACK_PATH` | 空 | 离线预建索引包路径（留空时也会自动探测 `./dist_release/fzu-index-sanitized-*.tar.gz`） |
+| `INDEX_PACK_URL` | Release `data-20261224` | 首次启动空库自动下载恢复的预建索引包（另支持 `INDEX_PACK_FALLBACK_URL`） |
+| `INDEX_PACK_PATH` | 空 | 离线预建索引包路径（留空自动探测 `./dist_release/fzu-index-sanitized-*.tar.gz`） |
 | `PYPI_MIRROR` / `NPM_REGISTRY` | 空 | Docker 构建可选国内 PyPI / npm 镜像地址 |
 | `HF_ENDPOINT` | `https://hf-mirror.com` | 首次加载本地 ONNX 向量模型使用的 HuggingFace 镜像 |
 | `BOT_API_KEY` / `ADMIN_API_KEY` | 空 | 对外或生产部署务必配置强随机鉴权密钥 |
 | `ENABLE_SCHEDULER` | `0` | 设为 `1` 时启用每日定时任务（默认 `02:00`） |
 
-## 数据复现、导出与评测
+## 数据导出与评测
 
-- 数据源清单、切分参数、从零自拉与脱敏 Release 恢复见 [`docs/DATA_REPRODUCE.md`](docs/DATA_REPRODUCE.md)。
 - 维护者一键导出公开脱敏包（自动清空 `sessions` 与任务/评测表）：`python3 scripts/export_release_data.py --include-index`。
 - 实测报告见 [`docs/BENCHMARK.md`](docs/BENCHMARK.md) 与 [`docs/SAFETY_BENCHMARK.md`](docs/SAFETY_BENCHMARK.md)。
 
@@ -97,8 +94,10 @@ cd frontend && pnpm typecheck && pnpm build
 
 ## 致谢
 
-语料与灵感来自福州大学转专业总介绍（Firefly）、`west2-online/fzu-wiki`、`west2-online/fzu-run`、`ShaddockNH3/fzu-bugs`。
+- **项目渊源**：本项目为独立重构实现，需求背景与部分功能思路受 [`west2-online/fzu-assistant`](https://github.com/west2-online/fzu-assistant)（AGPL-3.0）启发。
+- **语料来源**：福州大学教务处、校级部门及各教学科研单位官网公开通知与附件；[福州大学转专业总介绍（Firefly）](https://blog.attilio.cc/posts/fzu/overview/)；[`west2-online/fzu-wiki`](https://github.com/west2-online/fzu-wiki)；[`west2-online/fzu-run`](https://github.com/west2-online/fzu-run)。
+- **采集思路**：通知抓取逻辑参考 [`ShaddockNH3/fzu-bugs`](https://github.com/ShaddockNH3/fzu-bugs)。
 
 ## License
 
-MIT
+源代码采用 [MIT](LICENSE) 协议；外部公开通知、附件及开源语料版权与许可协议归各自原发布方或原仓库所有。
