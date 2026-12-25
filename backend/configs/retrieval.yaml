@@ -4,7 +4,7 @@ dense_top_k: 24
 bm25_top_k: 24
 rrf_k: 60
 final_top_k: 10
-qqbot_top_k: 5
+qqbot_top_k: 10
 max_chunks_per_url: 2
 
 # 断崖截断参数：相对最高分低于阈值则丢弃尾部噪声

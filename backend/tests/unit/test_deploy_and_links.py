@@ -71,6 +71,34 @@ def test_fallback_answer_without_hits_and_links() -> None:
     assert "https://" not in without_link
 
 
+def test_format_for_qqbot_hides_citations_and_markers() -> None:
+    citations = [
+        Citation(
+            id=1,
+            doc_id="d1",
+            title="关于转专业报名的通知",
+            section_path="教务处",
+            url="https://jwch.fzu.edu.cn/info/1036/12345.htm",
+            source="fzu_notify",
+            publish_date="2026-01-01",
+            authority_level=0.9,
+            score=0.92,
+            snippet="测试片段",
+        )
+    ]
+    out = format_for_qqbot(
+        "可以申请 [1, 3, 4]。详情见官网（https://jwch.fzu.edu.cn/a.htm）[2]。",
+        citations,
+        max_chars=2000,
+        include_links=False,
+        include_citations=False,
+    )
+    assert "来源：" not in out
+    assert "[1" not in out and "[2]" not in out
+    assert "http" not in out
+    assert "可以申请。详情见官网。" == out
+
+
 def test_api_chat_forwards_include_links_option() -> None:
     captured: dict[str, object] = {}
 
@@ -110,6 +138,38 @@ def test_api_chat_forwards_include_links_option() -> None:
     assert captured["channel"] == "qqbot"
     assert captured["max_chars"] == 260
     assert captured["include_links"] is False
+    assert captured["include_citations"] is False
+
+
+def test_api_chat_default_options_match_web_without_citations() -> None:
+    captured: dict[str, object] = {}
+
+    class _FakeOrchestrator:
+        async def ask(self, query: str, **kwargs: object) -> dict[str, object]:
+            captured.update(kwargs)
+            return {"reply": "ok"}
+
+    class _FakeLimiter:
+        def check(self, key: str) -> None:
+            return None
+
+    class _FakeSettings:
+        bot_api_key = ""
+
+    class _FakeContainer:
+        settings = _FakeSettings()
+        bot_rate_limiter = _FakeLimiter()
+        chat_orchestrator = _FakeOrchestrator()
+
+    app = FastAPI()
+    app.state.container = _FakeContainer()
+    app.include_router(router)
+    client = TestClient(app)
+
+    resp = client.post("/api/chat", json={"query": "挂科能转专业吗？", "channel": "qqbot"})
+    assert resp.status_code == 200
+    assert captured["max_chars"] == 2000
+    assert captured["include_citations"] is False
 
 
 def test_bootstrap_restores_from_local_offline_pack(tmp_path: Path, monkeypatch) -> None:

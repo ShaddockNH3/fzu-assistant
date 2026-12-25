@@ -206,6 +206,7 @@ class ChatState(TypedDict, total=False):
     user_query: str
     max_chars: int
     include_links: bool
+    include_citations: bool
     use_llm_guard: bool
     user_profile: dict[str, str]
     history_summary: str
@@ -233,6 +234,7 @@ class ChatState(TypedDict, total=False):
 
 
 _RAW_URL_RE = re.compile(r"https?://[^\s)\]>）\"'，。；：、]+")
+_INLINE_CITE_RE = re.compile(r"[ \t]*\[\d+(?:\s*[,，、\-]\s*\d+)*\]")
 
 
 def _strip_urls(text: str) -> str:
@@ -243,14 +245,22 @@ def _strip_urls(text: str) -> str:
     return cleaned.strip()
 
 
+def _strip_inline_citations(text: str) -> str:
+    cleaned = _INLINE_CITE_RE.sub("", text)
+    cleaned = re.sub(r"[ \t]+([，。；：、！？])", r"\1", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    return cleaned.strip()
+
+
 def format_for_qqbot(
     text: str,
     citations: list[Citation],
-    max_chars: int = 380,
+    max_chars: int = 2000,
     *,
     include_links: bool = True,
+    include_citations: bool = True,
 ) -> str:
-    """将 Markdown 回答转化为适合 QQ 群聊的干净短文本，总长度（含来源）严格不超过 max_chars。"""
+    """将 Markdown 回答转化为适合 QQ 群聊的干净纯文本，总长度严格不超过 max_chars。"""
     cleaned = re.sub(r"#{1,6}\s*", "", text)
     cleaned = re.sub(r"\*\*(.*?)\*\*", r"\1", cleaned)
     cleaned = re.sub(r"`([^`]+)`", r"\1", cleaned)
@@ -258,6 +268,8 @@ def format_for_qqbot(
     cleaned = re.sub(r"(?m)^\s*>\s*提示：部分引用编号或链接未在当前检索证据中完全匹配.*$", "", cleaned)
     if not include_links:
         cleaned = _strip_urls(cleaned)
+    if not include_citations:
+        cleaned = _strip_inline_citations(cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
 
     def _build_suffix(items: list[Citation], with_url: bool = True) -> str:
@@ -273,23 +285,24 @@ def format_for_qqbot(
         return ("\n\n来源：\n" + "\n".join(lines)) if lines else ""
 
     suffix = ""
-    min_body = min(80, max_chars)
-    candidates = (
-        [
-            _build_suffix(citations[:2], with_url=True),
-            _build_suffix(citations[:1], with_url=True),
-            _build_suffix(citations[:1], with_url=False),
-        ]
-        if include_links
-        else [
-            _build_suffix(citations[:2], with_url=False),
-            _build_suffix(citations[:1], with_url=False),
-        ]
-    )
-    for cand in candidates:
-        if cand and len(cand) <= max_chars - min_body:
-            suffix = cand
-            break
+    if include_citations:
+        min_body = min(80, max_chars)
+        candidates = (
+            [
+                _build_suffix(citations[:2], with_url=True),
+                _build_suffix(citations[:1], with_url=True),
+                _build_suffix(citations[:1], with_url=False),
+            ]
+            if include_links
+            else [
+                _build_suffix(citations[:2], with_url=False),
+                _build_suffix(citations[:1], with_url=False),
+            ]
+        )
+        for cand in candidates:
+            if cand and len(cand) <= max_chars - min_body:
+                suffix = cand
+                break
 
     body_budget = max_chars - len(suffix)
     if len(cleaned) > body_budget:
@@ -383,7 +396,7 @@ class ChatOrchestrator:
         self.min_evidence_score = float(retrieval_cfg.get("min_evidence_score", 0.28))
         self.max_retries = int(retrieval_cfg.get("max_retries", 1))
         self.web_top_k = int(retrieval_cfg.get("final_top_k", 10))
-        self.qqbot_top_k = int(retrieval_cfg.get("qqbot_top_k", 5))
+        self.qqbot_top_k = int(retrieval_cfg.get("qqbot_top_k", self.web_top_k))
         self.graph = self._compile_graph()
 
     def _compile_graph(self) -> Any:
@@ -684,11 +697,9 @@ class ChatOrchestrator:
 
     def _compose_messages(self, state: ChatState) -> list[dict[str, str]]:
         ctx = _build_context_block(state.get("hits", []))
-        channel_hint = (
-            "输出给 QQ 群聊：请简洁直白、分点简述、不要使用 Markdown 表格，尽量控制在 300 字以内。"
-            if state.get("channel") == "qqbot"
-            else "输出给 Web 界面：结构清晰，重点明确，可使用简洁列表。"
-        )
+        channel_hint = "结构清晰，重点明确，可使用简洁列表。"
+        if state.get("channel") == "qqbot":
+            channel_hint += "不要使用 Markdown 表格。"
         if not state.get("include_links", True):
             channel_hint += "不要在回答正文中输出网址或 URL。"
         today = date.today()
@@ -778,12 +789,14 @@ class ChatOrchestrator:
         reply = state.get("answer", "")
         is_fallback = bool(state.get("is_fallback", False))
         include_links = state.get("include_links", True)
+        include_citations = state.get("include_citations", False)
         if state.get("channel") == "qqbot":
             reply = format_for_qqbot(
                 reply,
                 state.get("citations", []),
-                max_chars=state.get("max_chars", 380),
+                max_chars=state.get("max_chars", 2000),
                 include_links=include_links,
+                include_citations=include_citations,
             )
         elif not include_links:
             reply = _strip_urls(reply)
@@ -825,8 +838,9 @@ class ChatOrchestrator:
         session_id: str = "default",
         channel: Channel = "web",
         user_profile: dict[str, str] | None = None,
-        max_chars: int = 380,
+        max_chars: int = 2000,
         include_links: bool = True,
+        include_citations: bool = False,
         use_llm_guard: bool = True,
     ) -> dict[str, object]:
         state: ChatState = {
@@ -836,6 +850,7 @@ class ChatOrchestrator:
             "user_query": query.strip(),
             "max_chars": max_chars,
             "include_links": include_links,
+            "include_citations": include_citations,
             "use_llm_guard": use_llm_guard,
             "user_profile": user_profile or {},
             "is_fallback": False,

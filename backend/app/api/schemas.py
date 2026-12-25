@@ -6,8 +6,9 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class ChatOptions(BaseModel):
-    max_chars: int = Field(default=380, ge=60, le=2000)
+    max_chars: int = Field(default=2000, ge=60, le=4000)
     include_links: bool = True
+    include_citations: bool = False
     use_llm_guard: bool = True
 
 
