@@ -205,6 +205,7 @@ class ChatState(TypedDict, total=False):
     channel: Channel
     user_query: str
     max_chars: int
+    include_links: bool
     use_llm_guard: bool
     user_profile: dict[str, str]
     history_summary: str
@@ -231,13 +232,32 @@ class ChatState(TypedDict, total=False):
     ttft_ms: float
 
 
-def format_for_qqbot(text: str, citations: list[Citation], max_chars: int = 380) -> str:
+_RAW_URL_RE = re.compile(r"https?://[^\s)\]>）\"'，。；：、]+")
+
+
+def _strip_urls(text: str) -> str:
+    cleaned = _RAW_URL_RE.sub("", text)
+    cleaned = re.sub(r"[（(]\s*[)）]", "", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
+
+
+def format_for_qqbot(
+    text: str,
+    citations: list[Citation],
+    max_chars: int = 380,
+    *,
+    include_links: bool = True,
+) -> str:
     """将 Markdown 回答转化为适合 QQ 群聊的干净短文本，总长度（含来源）严格不超过 max_chars。"""
     cleaned = re.sub(r"#{1,6}\s*", "", text)
     cleaned = re.sub(r"\*\*(.*?)\*\*", r"\1", cleaned)
     cleaned = re.sub(r"`([^`]+)`", r"\1", cleaned)
     cleaned = re.sub(r"(?m)^\s*\|?(?:\s*:?-+:?\s*\|)+\s*$", "", cleaned)
     cleaned = re.sub(r"(?m)^\s*>\s*提示：部分引用编号或链接未在当前检索证据中完全匹配.*$", "", cleaned)
+    if not include_links:
+        cleaned = _strip_urls(cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
 
     def _build_suffix(items: list[Citation], with_url: bool = True) -> str:
@@ -254,11 +274,18 @@ def format_for_qqbot(text: str, citations: list[Citation], max_chars: int = 380)
 
     suffix = ""
     min_body = min(80, max_chars)
-    candidates = [
-        _build_suffix(citations[:2], with_url=True),
-        _build_suffix(citations[:1], with_url=True),
-        _build_suffix(citations[:1], with_url=False),
-    ]
+    candidates = (
+        [
+            _build_suffix(citations[:2], with_url=True),
+            _build_suffix(citations[:1], with_url=True),
+            _build_suffix(citations[:1], with_url=False),
+        ]
+        if include_links
+        else [
+            _build_suffix(citations[:2], with_url=False),
+            _build_suffix(citations[:1], with_url=False),
+        ]
+    )
     for cand in candidates:
         if cand and len(cand) <= max_chars - min_body:
             suffix = cand
@@ -321,12 +348,16 @@ def _build_context_block(hits: list[RetrievalHit]) -> str:
     return "\n\n---\n\n".join(blocks)
 
 
-def _fallback_answer_from_hits(hits: list[RetrievalHit]) -> str:
+def _fallback_answer_from_hits(hits: list[RetrievalHit], *, include_links: bool = True) -> str:
     if not hits:
-        return "当前知识库中暂未检索到足够可靠的依据，建议查阅福州大学教务处官网（https://jwch.fzu.edu.cn/）。"
+        if include_links:
+            return "当前知识库中暂未检索到足够可靠的依据，建议查阅福州大学教务处官网（https://jwch.fzu.edu.cn/）。"
+        return "当前知识库中暂未检索到足够可靠的依据，建议查阅福州大学教务处官网。"
     lines = ["当前大模型服务繁忙，先为你直接展示检索到的最相关原文依据："]
     for idx, h in enumerate(hits[:2], start=1):
         snippet = h.chunk.content_md.replace("\n", " ")[:180]
+        if not include_links:
+            snippet = _strip_urls(snippet)
         lines.append(f"[{idx}] 《{h.chunk.title}》：{snippet}…")
     return "\n".join(lines)
 
@@ -658,6 +689,8 @@ class ChatOrchestrator:
             if state.get("channel") == "qqbot"
             else "输出给 Web 界面：结构清晰，重点明确，可使用简洁列表。"
         )
+        if not state.get("include_links", True):
+            channel_hint += "不要在回答正文中输出网址或 URL。"
         today = date.today()
         today_str = today.isoformat()
         year_str = str(today.year)
@@ -695,7 +728,10 @@ class ChatOrchestrator:
             state["is_fallback"] = False
             self._record_step(state, "generate", "done", t0, {"tokens": usage})
         except Exception as exc:
-            state["answer"] = _fallback_answer_from_hits(state.get("hits", []))
+            state["answer"] = _fallback_answer_from_hits(
+                state.get("hits", []),
+                include_links=state.get("include_links", True),
+            )
             state["token_usage"] = {"in": 0, "out": 0}
             state["is_fallback"] = True
             self._record_step(state, "generate", "fallback", t0, {"error": str(exc)[:120]})
@@ -741,8 +777,16 @@ class ChatOrchestrator:
         total_ms = round((time.perf_counter() - state.get("started_at", time.perf_counter())) * 1000, 1)
         reply = state.get("answer", "")
         is_fallback = bool(state.get("is_fallback", False))
+        include_links = state.get("include_links", True)
         if state.get("channel") == "qqbot":
-            reply = format_for_qqbot(reply, state.get("citations", []), max_chars=state.get("max_chars", 380))
+            reply = format_for_qqbot(
+                reply,
+                state.get("citations", []),
+                max_chars=state.get("max_chars", 380),
+                include_links=include_links,
+            )
+        elif not include_links:
+            reply = _strip_urls(reply)
         # 拦截与降级回复不写入多轮历史，避免污染后续上下文
         if not state.get("blocked") and not is_fallback:
             self.session_repo.append_turn(
@@ -782,6 +826,7 @@ class ChatOrchestrator:
         channel: Channel = "web",
         user_profile: dict[str, str] | None = None,
         max_chars: int = 380,
+        include_links: bool = True,
         use_llm_guard: bool = True,
     ) -> dict[str, object]:
         state: ChatState = {
@@ -790,6 +835,7 @@ class ChatOrchestrator:
             "channel": channel,
             "user_query": query.strip(),
             "max_chars": max_chars,
+            "include_links": include_links,
             "use_llm_guard": use_llm_guard,
             "user_profile": user_profile or {},
             "is_fallback": False,

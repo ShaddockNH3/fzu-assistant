@@ -63,6 +63,8 @@ class Settings(BaseSettings):
     crawl_cron_minute: int = 0
 
     index_pack_url: str = ""
+    index_pack_fallback_url: str = ""
+    index_pack_path: str = ""
     index_pack_sha256: str = ""
     index_collection_name: str = "fzu_knowledge_v2"
 

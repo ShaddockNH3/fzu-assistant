@@ -22,6 +22,7 @@ services:
       context: ./backend
       args:
         INSTALL_LIBREOFFICE: ${INSTALL_LIBREOFFICE:-0}
+        PYPI_MIRROR: ${PYPI_MIRROR:-}
     container_name: fzu-assistant-backend
     restart: unless-stopped
     depends_on:
@@ -34,12 +35,17 @@ services:
       QDRANT_URL: http://qdrant:6333
       APP_HOST: 0.0.0.0
       APP_PORT: 8008
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      NO_PROXY: ${NO_PROXY:-localhost,127.0.0.1,qdrant,backend}
+      HF_ENDPOINT: ${HF_ENDPOINT:-https://hf-mirror.com}
     ports:
       - "127.0.0.1:8008:8008"
     volumes:
       - ./data:/app/data
       - ./runtime:/app/runtime
       - ./sources:/app/sources:ro
+      - ./dist_release:/app/dist_release:ro
       - ./backend/configs/providers.yaml:/app/backend/configs/providers.yaml
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8008/health', timeout=3)"]
@@ -51,6 +57,8 @@ services:
   frontend:
     build:
       context: ./frontend
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-}
     container_name: fzu-assistant-frontend
     restart: unless-stopped
     depends_on:

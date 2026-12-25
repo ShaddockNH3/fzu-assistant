@@ -21,6 +21,12 @@ docker compose up -d --build            # 首次启动自动下载还原 SQLite 
 
 启动后访问 `http://localhost:8080`。若未配置 `INDEX_PACK_URL` 或下载失败，会自动回退导入随仓 `data/seed/` + `data/archive/`（不会开箱即空）；数据与切分详情见 [`docs/DATA_REPRODUCE.md`](docs/DATA_REPRODUCE.md)。
 
+> 国内服务器可选加速与离线恢复：
+>
+> - 在 `.env` 中设置 `PYPI_MIRROR=https://pypi.tuna.tsinghua.edu.cn/simple` 与 `NPM_REGISTRY=https://registry.npmmirror.com`，避免卡在 `files.pythonhosted.org` / `registry.npmjs.org`。
+> - 若 GitHub Release 下载慢，可提前把 `fzu-index-sanitized-*.tar.gz` 放入 `./dist_release/`（或设 `INDEX_PACK_PATH`），启动时会自动优先离线恢复并流式解压（常驻磁盘约 4～5 GB，首次自解压峰值建议 ≥ 6 GB）。
+> - 如需经代理拉取索引包，可在 `.env` 中配置 `HTTP_PROXY` / `HTTPS_PROXY`（默认已把 `localhost,127.0.0.1,qdrant,backend` 列入 `NO_PROXY`）。
+
 ## 方案二：本地原生部署（开发调试 / 可免 Docker）
 
 ```bash
@@ -62,7 +68,10 @@ cd ../frontend && pnpm install && pnpm dev   # 另开终端访问 http://localho
 | `OLLAMA_BASE_URL` / `VLLM_BASE_URL` | 本地端口 | 可选本地推理服务地址 |
 | `LOCAL_EMBEDDING_MODEL` | `BAAI/bge-small-zh-v1.5` | 免 GPU 本地 ONNX 向量模型（首次运行自动缓存） |
 | `QDRANT_URL` | 空 | 留空用本地嵌入式目录；Compose 下自动注入 `http://qdrant:6333` |
-| `INDEX_PACK_URL` | Release `data-20261224` | 首次启动空库自动下载恢复的预建索引包（留空回退本地种子） |
+| `INDEX_PACK_URL` | Release `data-20261224` | 首次启动空库自动下载恢复的预建索引包（留空回退本地种子；另支持 `INDEX_PACK_FALLBACK_URL`） |
+| `INDEX_PACK_PATH` | 空 | 离线预建索引包路径（留空时也会自动探测 `./dist_release/fzu-index-sanitized-*.tar.gz`） |
+| `PYPI_MIRROR` / `NPM_REGISTRY` | 空 | Docker 构建可选国内 PyPI / npm 镜像地址 |
+| `HF_ENDPOINT` | `https://hf-mirror.com` | 首次加载本地 ONNX 向量模型使用的 HuggingFace 镜像 |
 | `BOT_API_KEY` / `ADMIN_API_KEY` | 空 | 对外或生产部署务必配置强随机鉴权密钥 |
 | `ENABLE_SCHEDULER` | `0` | 设为 `1` 时启用每日定时任务（默认 `02:00`） |
 

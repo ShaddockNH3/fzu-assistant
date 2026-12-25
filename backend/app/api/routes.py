@@ -71,6 +71,7 @@ async def chat_json(
         channel=payload.channel,
         user_profile=payload.user_profile,
         max_chars=payload.options.max_chars,
+        include_links=payload.options.include_links,
         use_llm_guard=payload.options.use_llm_guard,
     )
 

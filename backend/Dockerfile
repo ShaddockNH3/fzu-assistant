@@ -1,6 +1,7 @@
 FROM python:3.12-slim
 
 ARG INSTALL_LIBREOFFICE=0
+ARG PYPI_MIRROR=""
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -15,7 +16,14 @@ RUN if [ "$INSTALL_LIBREOFFICE" = "1" ]; then \
 WORKDIR /app/backend
 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev
+RUN if [ -n "$PYPI_MIRROR" ]; then \
+      uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/requirements.txt && \
+      uv venv .venv && \
+      uv pip install --python .venv/bin/python --default-index "$PYPI_MIRROR" -r /tmp/requirements.txt && \
+      rm -f /tmp/requirements.txt; \
+    else \
+      uv sync --frozen --no-dev; \
+    fi
 
 COPY app ./app
 COPY configs ./configs
